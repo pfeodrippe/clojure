@@ -1,0 +1,18 @@
+;; Client code under Clojure's own locks. No injected pauses.
+(println "clojure" (clojure-version))
+(defn wait [f] (let [t (doto (Thread. ^Runnable f) (.setDaemon true) (.start))] (.join t 6000) (if (.isAlive t) :HANG :ok)))
+(defn two [n f g] (wait #(let [a (future (dotimes [_ n] (f))) b (future (dotimes [_ n] (g)))] @a @b)))
+(println "one transaction, pmap in the commute fn reads the ref :" (let [r (ref 0)] (wait #(dosync (commute r (fn [x] (reduce + (pmap (fn [i] (+ i @r)) (range 4)))))))))
+(println "one transaction, validator reads the ref in a future    :" (let [r (ref 0)] (set-validator! r (fn [x] (<= @(future @r) x))) (wait #(dosync (alter r inc)))))
+(def a 0) (def b 0)
+(add-watch #'a :sync (fn [_ _ _ n] (when (not= n b) (alter-var-root #'b (constantly n)))))
+(add-watch #'b :sync (fn [_ _ _ n] (when (not= n a) (alter-var-root #'a (constantly n)))))
+(println "two vars kept equal by watches, changed by two threads  :" (two 20000 #(alter-var-root #'a inc) #(alter-var-root #'b inc)))
+(let [x (atom 0) y (atom 0)]
+  (add-watch x :sync (fn [_ _ _ n] (when (< @y n) (reset! y n)))) (add-watch y :sync (fn [_ _ _ n] (when (< @x n) (reset! x n))))
+  (println "the same with atoms                                     :" (two 20000 #(swap! x inc) #(swap! y inc))))
+(println "namespace that uses requiring-resolve in pmap, required :" (wait #(require 'reqlock.app)))
+(remove-ns 'reqlock.app) (remove-ns 'reqlock.plugin) (dosync (alter @#'clojure.core/*loaded-libs* disj 'reqlock.app 'reqlock.plugin))
+(println "the same namespace, loaded with requiring-resolve       :" (wait #(requiring-resolve 'reqlock.app/answers)))
+(println "and every later requiring-resolve of a new namespace    :" (wait #(requiring-resolve 'clojure.data/diff)))
+(System/exit 0)

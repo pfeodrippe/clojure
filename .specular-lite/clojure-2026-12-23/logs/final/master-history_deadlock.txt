@@ -1,0 +1,3 @@
+clojure 1.13.0-master-SNAPSHOT
+after 5 s the thread is WAITING at (java.base/java.util.concurrent.locks.ReentrantReadWriteLock$WriteLock.lock(ReentrantReadWriteLock.java:960) clojure.lang.Ref.getHistoryCount(Ref.java:211))
+another transaction that writes the ref, after 5 s: TIMED_WAITING

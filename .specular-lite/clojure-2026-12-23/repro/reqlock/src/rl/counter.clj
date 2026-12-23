@@ -1,0 +1,6 @@
+(ns rl.counter)
+(def started (future :ok))
+(def cache (ref {}))
+(def log (agent []))
+(send log conj :loaded)
+(def at-load (do (Thread/sleep 100) @log))

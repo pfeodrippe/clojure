@@ -1,0 +1,3 @@
+clojure 1.13.0-master-SNAPSHOT
+transaction body saw [a b] = [[0 1]] (a and b are always equal in every committed state)
+same ref: deref, commute, deref = [[0 1 1]]

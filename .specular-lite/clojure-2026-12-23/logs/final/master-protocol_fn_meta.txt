@@ -1,0 +1,6 @@
+clojure 1.13.0-master-SNAPSHOT
+extend-type, plain fn     : 12
+extend-type, with metadata: NullPointerException: Cannot invoke "clojure.lang.MethodImplCache.fnFor(java.lang.Class)" because "cache__8330__auto__141" is null
+inline impl, with metadata: NullPointerException: Cannot invoke "clojure.lang.MethodImplCache.fnFor(java.lang.Class)" because "cache__8330__auto__141" is null
+core protocol fn          : NullPointerException: Cannot invoke "clojure.lang.MethodImplCache.fnFor(java.lang.Class)" because "cache__8326__auto__8597" is null
+inst-ms*                  : NullPointerException: Cannot invoke "clojure.lang.MethodImplCache.fnFor(java.lang.Class)" because "cache__8330__auto__8812" is null

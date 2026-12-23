@@ -1,0 +1,13 @@
+clojure 1.13.0-master-SNAPSHOT
+(+ 1 2) => {:tag :ret, :val "3", :ns "user", :ms 0, :form "(+ 1 2)"} 
+(set! *print-length* 3) => {:tag :ret, :val "3", :ns "user", ...} UNREADABLE: Map literal must contain an even number of forms
+(+ 1 2) => {:tag :ret, :val "3", :ns "user", ...} UNREADABLE: Map literal must contain an even number of forms
+(set! *print-length* nil) => {:tag :ret, :val "nil", :ns "user", :ms 0, :form "(set! *print-length* nil)"} 
+(set! *print-level* 1) => {:tag :ret, :val "1", :ns "user", :ms 0, :form "(set! *print-level* 1)"} 
+{:a {:b {:c 1}}} => {:tag :ret, :val "{:a #}", :ns "user", :ms 0, :form "{:a {:b {:c 1}}}"} 
+(/ 1 0) => {:tag :ret, :val "{:via #, :trace #, :cause \"Divide by zero\", :phase :execution}", :ns "user", :form "(/ 1 0)", :exception true} 
+(set! *print-level* nil) => {:tag :ret, :val "nil", :ns "user", :ms 0, :form "(set! *print-level* nil)"} 
+(set! *print-readably* false) => {:tag :ret, :val "{:via [{:type java.lang.IllegalStateException, :message \"Can't change/establish root binding of: *print-readably* with set\", :at [clojure.la 
+"x" => {:tag :ret, :val "\"x\"", :ns "user", :ms 0, :form "\"x\""} 
+(do (future (println :hi)) (Thread/sleep 200) 1) => {:tag :out, :val ":hi\n"} 
+(do (future (println :hi)) (Thread/sleep 200) 1) => {:tag :ret, :val "1", :ns "user", :ms 209, :form "(do (future (println :hi)) (Thread/sleep 200) 1)"} 

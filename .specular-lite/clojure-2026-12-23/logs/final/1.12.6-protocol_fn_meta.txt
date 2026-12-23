@@ -1,0 +1,6 @@
+clojure 1.12.6
+extend-type, plain fn     : 12
+extend-type, with metadata: 12
+inline impl, with metadata: 4
+core protocol fn          : {:x 1}
+inst-ms*                  : 1577836800000

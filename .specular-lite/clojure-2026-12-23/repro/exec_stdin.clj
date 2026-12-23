@@ -1,0 +1,5 @@
+(require '[clojure.java.process :as p] '[clojure.java.shell :as sh])
+(println "clojure" (clojure-version))
+(println "shell/sh cat  :" (pr-str (:out (deref (future (sh/sh "cat")) 5000 {:out "HANG"}))))
+(println "process/exec cat:" (pr-str (deref (future (p/exec "cat")) 5000 "HANG after 5 s")))
+(System/exit 0)

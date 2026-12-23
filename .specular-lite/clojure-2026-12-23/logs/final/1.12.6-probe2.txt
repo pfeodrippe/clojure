@@ -1,0 +1,15 @@
+clojure 1.12.6
+nested lazy over eduction: same elements? false | mapping fn ran 6 times for 3 elements
+one consumer twice: 3
+letfn mutual false
+letfn meta 2
+letfn ret hint 2
+letfn* fn meta class clojure.lang.Compiler$CompilerException Syntax error compiling fn* at (/Users/pfeodrippe/dev/specular-clojure/clojure/.specular-lite/clojure-2026-12-23/repro/probe2.clj:13:28).
+letfn* once 4
+letfn* let init class clojure.lang.Compiler$CompilerException Syntax error compiling fn* at (/Users/pfeodrippe/dev/specular-clojure/clojure/.specular-lite/clojure-2026-12-23/repro/probe2.clj:15:29).
+letfn* reify init 3
+letfn* macro init 5
+letfn closes locals 21
+letfn nested in fn 8
+letfn in loop [0 1 2]
+letfn with-meta fn 4

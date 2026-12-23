@@ -1,0 +1,2 @@
+clojure 1.12.6
+transactions 5000 | all committed without an exception: true | transactions that silently paid fewer than 10 open accounts: 187 | accounts paid in those: {0 187}

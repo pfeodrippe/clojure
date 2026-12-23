@@ -1,0 +1,2 @@
+clojure 1.13.0-master-SNAPSHOT
+rounds 20000 | rounds where a task silently saw fewer than 200 points: 25 | grid still short for later readers: 0 | examples ([192 200 192 192] [200 160 160 200] [128 128 200 200] [160 160 200 200])

@@ -1,0 +1,3 @@
+clojure 1.12.6
+no watch   transactions committed 80000 | exceptions 0 | audit entries 0 | agent actions run 80000 | actions LOST 0
+with watch transactions committed 80000 | exceptions 0 | audit entries 80000 | agent actions run 52076 | actions LOST 27924

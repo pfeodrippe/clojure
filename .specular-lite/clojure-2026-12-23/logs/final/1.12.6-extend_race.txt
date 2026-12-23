@@ -1,0 +1,3 @@
+clojure 1.12.6
+rounds 20000 | rounds where a finished extension is unusable: 25
+example {:extends? [true true true true], :failing-calls [No implementation of method: :foo of protocol: #'user/P found for class: java.lang.String No implementation of method: :foo of protocol: #'user/P found for class: java.lang.Double No implementation of method: :foo of protocol: #'user/P found for class: java.lang.Character No implementation of method: :baz of protocol: #'user/P found for class: java.lang.String No implementation of method: :baz of protocol: #'user/P found for class: java.lang.Double No implementation of method: :baz of protocol: #'user/P found for class: java.lang.Character]}

@@ -1,0 +1,13 @@
+clojure 1.13.0-master-SNAPSHOT
+(merge {:a 1} [:b 2]) => IllegalArgumentException: Don't know how to create ISeq from: clojure.lang.Keyword
+(merge {:a 1} (first {:b 2})) => IllegalArgumentException: Don't know how to create ISeq from: clojure.lang.Keyword
+(merge nil [:b 2]) => [:b 2]
+(reduce merge {} {:a 1, :b 2}) => IllegalArgumentException: Don't know how to create ISeq from: clojure.lang.Keyword
+(conj {:a 1} [:b 2]) => {:a 1, :b 2}
+5 keys: read 5 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentArrayMap
+9 keys: read 9 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentArrayMap
+20 keys: read 20 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentArrayMap
+63 keys: read 63 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentArrayMap
+64 keys: read 64 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentArrayMap
+65 keys: read 65 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentHashMap
+100 keys: read 100 | dup read Duplicate key: :k3 | dup at run time Duplicate key: :k3 clojure.lang.PersistentHashMap

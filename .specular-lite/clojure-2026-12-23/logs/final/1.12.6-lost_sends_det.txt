@@ -1,0 +1,11 @@
+clojure 1.12.6
+A. watch transaction retried 1 time(s): ref 1 agent actions run 0 (expected 1)
+B. watch transaction aborted, exception handled in the watch: ref 1 agent actions run 0 (expected 1)
+C. watch throws: dosync threw watch | ref 1 agent actions run 0 (expected 1)
+D. control, watch transaction commits first time: ref 1 agent actions run 1 (expected 1)
+E. send-via a calling-thread executor: dosync threw class java.util.ConcurrentModificationException | runs [:ag1 :ag2 :ag1] (expected [:ag1 :ag2])
+Execution error (IllegalStateException) at clojure.main/main (main.java:40).
+Pop without matching push
+
+Full report at:
+/var/folders/7r/pcj98w556f324q4ts3k9k7wc0000gn/T/clojure-12540626403530727387.edn

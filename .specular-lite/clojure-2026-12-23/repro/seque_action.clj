@@ -1,0 +1,10 @@
+;; No injected pauses. seque used inside an agent action and inside a transaction.
+(println "clojure" (clojure-version))
+(println "plain            " (deref (future (doall (seque 10 (range 5)))) 3000 :HANG))
+(let [p (promise)] (send-off (agent nil) (fn [_] (deliver p (doall (seque 10 (range 5)))))) (println "in agent action  " (deref p 3000 :HANG)))
+(let [p (promise)] (send-off (agent nil) (fn [_] (deliver p (doall (seque 10 (seque 10 (range 5))))))) (println "nested, in action" (deref p 3000 :HANG)))
+(println "nested seque     " (deref (future (doall (seque 2 (map inc (seque 2 (range 50)))))) 3000 :HANG))
+(println "in dosync        " (deref (future (dosync (doall (seque 10 (range 5))))) 3000 :HANG))
+(println "made outside, read in dosync" (deref (future (let [s (seque 2 (range 50))] (dosync (count s)))) 3000 :HANG))
+(let [p (promise) s (seque 2 (range 50))] (send-off (agent nil) (fn [_] (deliver p (count s)))) (println "made outside, read in action" (deref p 3000 :HANG)))
+(System/exit 0)

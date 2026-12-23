@@ -1,0 +1,29 @@
+# Progress notes
+- Start: Wed 23 Dec 2026 14:54:58 EST. Planned end 17:55; hard stop 18:05. No new subject after 17:30.
+- 15:05 Read STM/Ref/Agent/Delay/LazySeq/MultiFn/Var/Range/Iterate/Cycle/Namespace/protocol cache/server/process. Probe batch in repro/probe1.clj.
+- Known already (Jira): seque swallows exceptions CLJ-2404; lazy seq after exception CLJ-2069/1119; dosync clears interrupt CLJ-2909; reset! watches CLJ-1770; MultiFn cache leak CLJ-2626; requiring-resolve CLJ-2735; with-redefs CLJ-1104; ensure livelock CLJ-2301.
+- 15:10 REPRODUCED no injection: Range.java forceChunk race (sibling of CLJ-1914, fixed only in LongRange). repro/range_race.clj
+- Candidates to pursue: held sends + nested txn in watch; throwing watch loses sends; delay poisoned by RetryEx; send-via rejection wedges agent; caller-runs corrupts bindings; concurrent extend; stop/start-server race; commute newer than snapshot; validator race.
+- 15:03 REPRODUCED no injection (also on 1.12.6): held sends lost when a ref watch runs its own dosync that retries (18531 of 80000 lost) repro/lost_sends.clj; deterministic variants A-E in lost_sends_det.clj.
+- 15:03 REPRODUCED no injection: concurrent `extend` of one protocol loses an extension (34/20000 rounds) repro/extend_race.clj; stop-server/start-server same name drops new server from registry (4/200) repro/server_restart.clj; commute reads newer than the snapshot repro/commute_skew.clj
+- 15:12 Brief written (modeling-brief.md). Models: stm, agent, range, extend (models/). check.sh runs one check. Counterexamples found for: sends lost (watch transaction, watch abort, watch throws), commute snapshot, delay poisoned, agent stuck after rejection, range truncation (now and later), extend lost. Fixed variants pass.
+- REPRODUCED no injection: delay poisoned by RetryEx (1312/20000) repro/delay_poison.clj
+- Next: lazy seq realized in a retried transaction; catch Throwable in dosync; ref-history-count with ensure (self deadlock); set-validator! race; send-via rejection and caller-runs; differential test of 1.13 collection code vs 1.12.6.
+- 15:18 Reproduced: lazy_in_tx, swallow, history_deadlock, validator_race, agent_reject, caller_runs, range_pmap, exec_stdin. Differential and aliasing fuzz of collections: nothing broken (45000 + 15000 runs). Observation: merge with a [k v] pair or map entry now throws on master (worked in 1.12.6).
+- First report.md written. MC_core3 (3 threads) running in background.
+- 15:25 add-libs/invoke-tool stderr deadlock: ruled out in practice (tool mode captures *err*, real CLI with 700 downloads wrote 0 bytes to stderr). letfn* with a reify init is an IllegalAccessError on master (works on 1.12.6; not reachable through letfn).
+- seq/IDrop fuzz 80,000 cases: only difference is nthrest n=0 returning the collection itself (intended). seque duplicates: ruled out (100,000 rounds).
+- REPRODUCED: seque created and read inside an agent action (so also inside another seque's source, or in dosync) hangs for ever: seque_action.clj, seque_nested.clj; core.clj:5708. CLJ-823 fixed only the drain side.
+- REPRODUCED (low): io-prepl prints an unreadable envelope when the user set *print-length* < 5: prepl_print.clj; server.clj io-prepl.
+- REPRODUCED (low): elements of a lazy seq over an eduction are computed twice when a second lazy seq wraps it: probe2.clj; LazySeq.java sval/realize.
+- MC_core3 finished: no error, 100,054,181 states generated, 43,008,309 distinct, depth 102.
+- lazyseq.tla: MC_lazy_ok pass (15,211/5,619), MC_lazy_fault_stable pass (101,041/37,986), MC_lazy_iter violated (raw source iterated twice, matches probe2), MC_lazy_fault violated (silent empty, matches lazy_in_tx).
+- STM stress on the real code (stm_stress.clj, 40 s, 4 threads): no violation. Collections with lookups: 36,000 runs, nothing.
+- REPRODUCED regression on master: with-meta on a protocol method fn -> NPE (8481a107, 2026-11-20): protocol_fn_meta.clj. 1.12.6 fine.
+- 15:36 REPRODUCED, most serious so far: STM commit deadlock. Commute functions and validators run under the refs' write locks (LockingTransaction.run 300, 313) and a deref inside them waits for another ref's read lock with no limit (doGet 404). Two transactions hang for ever, readers too: stm_deadlock.clj, commute_deadlock.clj. Broken promise: clojure.org/reference/refs "Readers and commuters will never block writers, commuters, or other readers. Writers will never block commuters, or readers." No ticket (ask/14016 is another matter).
+  commit_locks.tla: MC_cl_commute, MC_cl_validator, MC_cl_cycle3 violated; MC_cl_oneside, MC_cl_timed pass.
+- :or defaults that name sibling bindings changed on master (compile error or outer value). Ruled out: maintainers say unsupported (ask/14478, CLJ-1613).
+- 15:40 REPRODUCED: client code under other locks (client_code_locks.clj): pmap/future that derefs the ref from a commute fn or validator (one transaction hangs by itself), var watches run inside the var's monitor (two vars kept in step hang), namespace loaded by requiring-resolve that itself uses requiring-resolve from worker threads hangs, and then every later requiring-resolve. All the same on 1.12.6. No tickets found.
+- REPRODUCED (low): require :reload-all loads the code inside a dosync (core.clj:6190): await throws, top-level sends are held: reload_all.clj.
+- 15:49 All reproductions rerun on master and 1.12.6 (logs/final). Parallel eval, reducers/fold and prepl under load: nothing. MultiFn with thread-bound hierarchies reproduced (multifn_hier.clj, multifn.tla). Mailing list: "STM ... deadlock-free".
+- Report finished, state files deleted, no process of mine left. Ended early: remaining subjects known, documented or off the ordinary path.

@@ -1,0 +1,10 @@
+;; require with :reload-all loads the code inside a transaction. No injected pauses.
+(println "clojure" (clojure-version))
+(defn t [f] (try (f) :ok (catch Throwable e (loop [e e] (if (.getCause e) (recur (.getCause e)) (str (.getSimpleName (class e)) ": " (ex-message e)))))))
+(println "require             :" (t #(require 'rl.agents)))
+(println "require :reload     :" (t #(require 'rl.agents :reload)))
+(println "require :reload-all :" (t #(require 'rl.agents :reload-all)))
+(require 'rl.counter) (println "sends done while loading, require            :" @(resolve 'rl.counter/at-load))
+(require 'rl.counter :reload) (println "sends done while loading, :reload            :" @(resolve 'rl.counter/at-load))
+(require 'rl.counter :reload-all) (println "sends done while loading, :reload-all        :" @(resolve 'rl.counter/at-load))
+(shutdown-agents)

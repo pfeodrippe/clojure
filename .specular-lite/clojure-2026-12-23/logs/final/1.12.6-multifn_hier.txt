@@ -1,0 +1,4 @@
+clojure 1.12.6
+one thread, :ann is :admin          : {:admin 2000000}
+two threads, :ann is :admin in one   : {:admin 1999723, :guest 277}
+             and :guest in the other : {:guest 1999713, :admin 287}
