@@ -1,0 +1,50 @@
+Final trace validation, 19:58: trace/stm.sh 600 SEED JITTER, trace/lazy.sh 1000 SEED JITTER FAULT%
+== seed 301 jitter 0
+episodes 600 events 34765 {bail 83, barge 4, begin 3438, cas 2789, clock 896, clockfail 70, committed 2719, commute 1497, cpoint 2719, crel 966, cset 1699, cwrite 2590, ensure 1230, ensurefail 213, finally 2719, get 4718, getfault 283, install 1767, locknewer 65, locktimeout 1, notrunning 4, send 1371, setlock 1850, setput 355, stopped 719}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 302 jitter 8
+episodes 600 events 37660 {bail 248, barge 11, begin 3873, cas 2874, casfail 4, clock 854, clockfail 177, committed 2697, commute 1671, cpoint 2697, crel 1031, cset 1786, cwrite 2630, ensure 1290, ensurefail 264, finally 2697, get 5302, getfault 337, install 1953, locknewer 126, locktimeout 10, notrunning 10, send 1427, setlock 2201, setput 314, stopped 1176}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 303 jitter 3
+episodes 600 events 37595 {bail 283, barge 7, begin 3877, cas 2879, casfail 1, clock 878, clockfail 191, committed 2688, commute 1698, cpoint 2688, crel 1069, cset 1710, cwrite 2576, ensure 1298, ensurefail 281, finally 2688, get 5311, getfault 318, install 1909, locknewer 100, locktimeout 7, notrunning 7, send 1424, setlock 2192, setnotrunning 1, setput 325, stopped 1189}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 304 jitter 1
+episodes 600 events 40659 {bail 414, barge 27, begin 4247, cas 3006, casfail 17, clock 926, clockfail 321, committed 2685, commute 2024, cpoint 2685, crel 1247, cset 1729, cwrite 2641, ensure 1533, ensurefail 361, finally 2685, get 5885, getfault 284, install 2036, locknewer 95, locktimeout 52, notrunning 16, send 1411, setlock 2450, setnotrunning 2, setput 318, stopped 1562}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 305 jitter 8
+episodes 600 events 37157 {bail 229, barge 6, begin 3829, cas 2850, casfail 1, clock 873, clockfail 159, committed 2691, commute 1657, cpoint 2691, crel 1032, cset 1762, cwrite 2626, ensure 1207, ensurefail 263, finally 2691, get 5194, getfault 356, install 1941, locknewer 112, locktimeout 12, notrunning 6, send 1368, setlock 2170, setput 293, stopped 1138}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 306 jitter 15
+episodes 600 events 39601 {bail 186, barge 2, begin 4043, cas 3125, clock 911, clockfail 366, committed 2759, commute 1918, cpoint 2759, crel 1277, cset 1819, cwrite 2716, ensure 1326, ensurefail 245, finally 2759, get 5391, getfault 387, install 2155, locknewer 90, locktimeout 7, notrunning 3, send 1387, setlock 2341, setput 345, stopped 1284}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 307 jitter 0
+episodes 600 events 114595 {bail 91, barge 6, begin 13383, cas 12775, clock 845, clockfail 10086, committed 2689, commute 21448, cpoint 2689, crel 10931, cset 1781, cwrite 2625, ensure 1130, ensurefail 147, finally 2689, get 4745, getfault 287, install 1861, locknewer 75, locktimeout 2, notrunning 5, send 11348, setlock 1952, setnotrunning 1, setput 310, stopped 10694}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 308 jitter 5
+episodes 600 events 40509 {bail 308, barge 10, begin 4272, cas 3176, casfail 5, clock 921, clockfail 473, committed 2703, commute 2101, cpoint 2703, crel 1394, cset 1758, cwrite 2659, ensure 1277, ensurefail 322, finally 2703, get 5412, getfault 332, install 1974, locknewer 107, locktimeout 14, notrunning 5, send 1703, setlock 2282, setnotrunning 3, setput 323, stopped 1569}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 309 jitter 8
+episodes 600 events 37952 {bail 226, barge 14, begin 3924, cas 2878, casfail 4, clock 915, clockfail 163, committed 2715, commute 1752, cpoint 2715, crel 1078, cset 1774, cwrite 2680, ensure 1288, ensurefail 306, finally 2715, get 5206, getfault 365, install 1954, locknewer 126, locktimeout 4, notrunning 14, send 1397, setlock 2180, setnotrunning 1, setput 349, stopped 1209}
+['<<"episodes", 600, "accepted", 600>>']
+== seed 310 jitter 3
+episodes 600 events 38206 {bail 327, barge 13, begin 3993, cas 2885, casfail 7, clock 827, clockfail 192, committed 2693, commute 1671, cpoint 2693, crel 1019, cset 1762, cwrite 2581, ensure 1292, ensurefail 313, finally 2693, get 5384, getfault 320, install 1980, locknewer 115, locktimeout 17, notrunning 9, send 1477, setlock 2307, setput 336, stopped 1300}
+['<<"episodes", 600, "accepted", 600>>']
+== lazy seed 401 jitter 0 faults 0
+episodes 1000 events 16409 {conv 1939, force 1939, lock 2148, start 5969, sval 972, svalforce 494, svallock 515, svalret 494, take 1939}
+['<<"episodes", 1000, "accepted", 1000>>']
+== lazy seed 402 jitter 8 faults 0
+episodes 1000 events 17039 {conv 1944, force 1944, lock 3292, start 5930, sval 970, svalforce 262, svallock 491, svalret 262, take 1944}
+['<<"episodes", 1000, "accepted", 1000>>']
+== lazy seed 403 jitter 0 faults 20
+episodes 1000 events 18460 {conv 1683, conv-throws 119, force 1908, force-throws 765, lock 2916, start 5891, stopped 990, sval 854, svalforce 397, svalforce-throws 106, svallock 526, svalret 397, take 1908}
+['<<"episodes", 1000, "accepted", 1000>>']
+== lazy seed 404 jitter 8 faults 20
+episodes 1000 events 18974 {conv 1680, conv-throws 101, force 1900, force-throws 754, lock 3761, start 5968, stopped 974, sval 859, svalforce 226, svalforce-throws 119, svallock 506, svalret 226, take 1900}
+['<<"episodes", 1000, "accepted", 1000>>']
+== lazy seed 405 jitter 15 faults 40
+episodes 1000 events 20683 {conv 1457, conv-throws 178, force 1830, force-throws 1446, lock 4103, start 6050, stopped 1819, sval 772, svalforce 237, svalforce-throws 195, svallock 529, svalret 237, take 1830}
+['<<"episodes", 1000, "accepted", 1000>>']
+== mutated
+['<<"episodes", 500, "accepted", 1>>']
+['<<"episodes", 400, "accepted", 0>>']
+finished Wed 23 Dec 2026 19:56:12 EST

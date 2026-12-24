@@ -1,6 +1,6 @@
 clojure 1.13.0-master-SNAPSHOT
-commute reads the other ref   | HANG after 69 transactions; threads [WAITING WAITING]
-validators read the other ref | HANG after 16 transactions; threads [WAITING WAITING]
-commute fn takes a monitor    | HANG after 3200 transactions; threads [BLOCKED WAITING]
-control: read outside the fn   | no hang in 20 s, 7391 transactions
-control: alter instead         | no hang in 20 s, 7269 transactions
+commute reads the other ref   | HANG after 119 transactions; threads [WAITING WAITING]
+validators read the other ref | HANG after 2 transactions; threads [WAITING WAITING]
+commute fn takes a monitor    | HANG after 334 transactions; threads [BLOCKED WAITING]
+control: read outside the fn   | no hang in 20 s, 6003 transactions
+control: alter instead         | no hang in 20 s, 6314 transactions

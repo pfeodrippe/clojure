@@ -1,0 +1,6 @@
+1.13.0-master-SNAPSHOT
+recur inside ^String (when ...)    => does not compile: Can only recur from tail position
+recur inside ^String (if-let ...)  => does not compile: Can only recur from tail position
+recur inside ^String (cond ...)    => does not compile: Can only recur from tail position
+set! inside ^long (loop ...)       => does not compile: Cannot assign to non-mutable: n
+the same without the hint          => 10

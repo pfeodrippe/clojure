@@ -1,0 +1,4 @@
+1.12.8
+core.rrb-vector: (meta (into v [3]))        => {:unit :cm}
+core.rrb-vector: (meta (into v (map inc) [3])) => {:unit :cm}
+own type:        (meta (into bag [:a]))      => {:unit :cm}

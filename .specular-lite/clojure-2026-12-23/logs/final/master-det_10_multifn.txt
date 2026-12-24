@@ -1,0 +1,4 @@
+1.13.0-master-SNAPSHOT
+ann is :admin here, (role :ann) = :admin
+other thread, ann is :guest:       (role :ann) = :guest
+again, while another thread asks:  (role :ann) = :guest

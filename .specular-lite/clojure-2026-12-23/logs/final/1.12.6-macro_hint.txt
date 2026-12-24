@@ -1,0 +1,6 @@
+1.12.6
+recur inside ^String (when ...)    => nil
+recur inside ^String (if-let ...)  => "done"
+recur inside ^String (cond ...)    => "3"
+set! inside ^long (loop ...)       => 10
+the same without the hint          => 10

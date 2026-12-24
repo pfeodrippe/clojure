@@ -1,0 +1,8 @@
+1.13.0-master-SNAPSHOT
+Path -> Path (as documented) => "hello"
+File -> Path => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [java.io.File sun.nio.fs.UnixPath]
+Path -> File => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [sun.nio.fs.UnixPath java.io.File]
+spit and slurp a Path inside a zip => "zipped"
+String -> Path inside a zip => java.lang.UnsupportedOperationException
+Path inside a zip -> Path => java.lang.UnsupportedOperationException
+the same through input-stream => "zipped"

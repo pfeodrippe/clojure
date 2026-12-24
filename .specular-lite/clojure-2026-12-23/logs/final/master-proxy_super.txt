@@ -1,0 +1,4 @@
+1.13.0-master-SNAPSHOT
+40,000 calls from 4 threads ran the proxy's code 40 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added
+40,000 calls from 4 threads ran the proxy's code 249 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added
+40,000 calls from 4 threads ran the proxy's code 40 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added

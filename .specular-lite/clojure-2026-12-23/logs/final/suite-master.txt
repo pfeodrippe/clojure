@@ -1,0 +1,198 @@
+Compiling clojure.test-clojure.protocols.examples to target/test-classes
+Compiling clojure.test-clojure.proxy.examples to target/test-classes
+Compiling clojure.test-clojure.genclass.examples to target/test-classes
+Compiling clojure.test-clojure.compilation.load-ns to target/test-classes
+Compiling clojure.test-clojure.annotations to target/test-classes
+
+Testing clojure.test-clojure.agents
+
+Testing clojure.test-clojure.annotations
+
+Testing clojure.test-clojure.api
+
+Testing clojure.test-clojure.array-symbols
+
+Testing clojure.test-clojure.atoms
+
+Testing clojure.test-clojure.clearing
+
+Testing clojure.test-clojure.clojure-set
+
+Testing clojure.test-clojure.clojure-walk
+
+Testing clojure.test-clojure.clojure-xml
+
+Testing clojure.test-clojure.clojure-zip
+
+Testing clojure.test-clojure.compilation
+
+Testing clojure.test-clojure.compilation.examples
+
+Testing clojure.test-clojure.compilation.line-number-examples
+
+Testing clojure.test-clojure.control
+
+Testing clojure.test-clojure.data
+
+Testing clojure.test-clojure.data-structures
+
+Testing clojure.test-clojure.data-structures-interop
+{:result true, :num-tests 50, :seed 1798060227513, :time-elapsed-ms 24, :test-var "map-reverse-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227538, :time-elapsed-ms 12, :test-var "map-keys-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227551, :time-elapsed-ms 2, :test-var "list-iterator-throws-exception-on-backward-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227554, :time-elapsed-ms 13, :test-var "map-vals-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227568, :time-elapsed-ms 2, :test-var "map-keyset-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227570, :time-elapsed-ms 2, :test-var "list-iterator-throws-exception-on-forward-exaustion"}
+{:result true, :num-tests 100, :seed 1798060227572, :time-elapsed-ms 7, :test-var "array-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 50, :seed 1798060227580, :time-elapsed-ms 1, :test-var "map-values-iterator-throws-exception-on-exaustion"}
+{:result true, :num-tests 100, :seed 1798060227581, :time-elapsed-ms 14, :test-var "iterator-throws-exception-on-exaustion"}
+
+Testing clojure.test-clojure.def
+
+Testing clojure.test-clojure.delays
+
+Testing clojure.test-clojure.edn
+
+Testing clojure.test-clojure.errors
+
+Testing clojure.test-clojure.evaluation
+
+Testing clojure.test-clojure.fn
+
+Testing clojure.test-clojure.for
+
+Testing clojure.test-clojure.genclass
+
+Testing clojure.test-clojure.genclass.examples
+
+Testing clojure.test-clojure.generated-all-fi-adapters-in-let
+
+Testing clojure.test-clojure.generated-functional-adapters-in-def
+
+Testing clojure.test-clojure.generated-functional-adapters-in-def-requiring-reflection
+
+Testing clojure.test-clojure.generators
+
+Testing clojure.test-clojure.java.io
+
+Testing clojure.test-clojure.java.javadoc
+
+Testing clojure.test-clojure.java.process
+pom.xml
+readme.txt
+run.sh
+src
+target
+test
+
+Testing clojure.test-clojure.java.shell
+
+Testing clojure.test-clojure.java-interop
+WARNING: Missing serialized proxy for Java 23 in test/clojure/test_clojure/java_interop.clj
+
+Testing clojure.test-clojure.keywords
+
+Testing clojure.test-clojure.logic
+
+Testing clojure.test-clojure.macros
+
+Testing clojure.test-clojure.main
+
+Testing clojure.test-clojure.math
+
+Testing clojure.test-clojure.metadata
+
+Testing clojure.test-clojure.method-thunks
+
+Testing clojure.test-clojure.multimethods
+
+Testing clojure.test-clojure.ns-libs
+
+Testing clojure.test-clojure.numbers
+
+Testing clojure.test-clojure.other-functions
+
+Testing clojure.test-clojure.parallel
+
+Testing clojure.test-clojure.param-tags
+
+Testing clojure.test-clojure.parse
+
+Testing clojure.test-clojure.pprint
+
+Testing clojure.test-clojure.pprint.test-helper
+
+Testing clojure.test-clojure.predicates
+
+Testing clojure.test-clojure.printer
+
+Testing clojure.test-clojure.protocols
+
+Testing clojure.test-clojure.protocols.examples
+
+Testing clojure.test-clojure.protocols.hash-collisions
+
+Testing clojure.test-clojure.protocols.more-examples
+
+Testing clojure.test-clojure.proxy.examples
+
+Testing clojure.test-clojure.reader
+
+Testing clojure.test-clojure.reducers
+
+Testing clojure.test-clojure.reflect
+
+Testing clojure.test-clojure.refs
+
+Testing clojure.test-clojure.repl
+
+Testing clojure.test-clojure.repl.deps
+
+Testing clojure.test-clojure.repl.example
+
+Testing clojure.test-clojure.rt
+
+Testing clojure.test-clojure.run-single-test
+
+Testing clojure.test-clojure.test-fixtures
+
+Ran 1 tests containing 2 assertions.
+0 failures, 0 errors.
+
+Testing clojure.test-clojure.sequences
+{:result true, :num-tests 1000, :seed 1798060232975, :time-elapsed-ms 2, :test-var "longrange-equals-range"}
+{:result true, :num-tests 1000, :seed 1798060232979, :time-elapsed-ms 168, :test-var "iteration-seq-equals-reduce"}
+
+Testing clojure.test-clojure.serialization
+
+Testing clojure.test-clojure.server
+
+Testing clojure.test-clojure.special
+
+Testing clojure.test-clojure.streams
+
+Testing clojure.test-clojure.string
+
+Testing clojure.test-clojure.tap
+
+Testing clojure.test-clojure.test
+
+Testing clojure.test-clojure.test-fixtures
+
+Testing clojure.test-clojure.transducers
+
+Testing clojure.test-clojure.transients
+
+Testing clojure.test-clojure.try-catch
+
+Testing clojure.test-clojure.vars
+
+Testing clojure.test-clojure.vectors
+
+Testing clojure.test-clojure.volatiles
+
+Testing clojure.test-helper
+
+Ran 825 tests containing 26089 assertions.
+0 failures, 0 errors.
+exit=0

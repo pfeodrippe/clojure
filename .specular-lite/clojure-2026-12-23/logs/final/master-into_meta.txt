@@ -1,0 +1,4 @@
+1.13.0-master-SNAPSHOT
+core.rrb-vector: (meta (into v [3]))        => nil
+core.rrb-vector: (meta (into v (map inc) [3])) => nil
+own type:        (meta (into bag [:a]))      => nil

@@ -1,0 +1,35 @@
+1.13.0-master-SNAPSHOT
+(doall (pmap (fn [x] (Thread/sleep (* 50 x)) (println "item" x) x) (range 20))) :end
+   {:tag :out, :val "item 0\n"}
+   {:tag :out, :val "item 1\n"}
+   {:tag :out, :val "item 2\n"}
+   {:tag :out, :val "item 3\n"}
+   {:tag :out, :val "item 4\n"}
+   {:tag :out, :val "item 5\n"}
+   {:tag :out, :val "item 6\n"}
+   {:tag :out, :val "item 7\n"}
+   {:tag :out, :val "item 8\n"}
+   {:tag :out, :val "item 9\n"}
+   {:tag :out, :val "item 10\n"}
+   {:tag :out, :val "item 11\n"}
+   {:tag :out, :val "item 12\n"}
+   {:tag :out, :val "item 13\n"}
+   {:tag :out, :val "item 14\n"}
+   {:tag :out, :val "item 15\n"}
+   {:tag :out, :val "item 16\n"}
+   {:tag :out, :val "item 17\n"}
+   {:tag :out, :val "item 18\n"}
+   {:tag :out, :val "item 19\n"}
+   {:tag :ret, :val "(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)", :ns "user", :ms 960, :form "(doall (pmap (fn [x] (Thread/sleep (* 50 x)) (println \"item\" x) x) (range 20)))"}
+   {:tag :ret, :val ":end", :ns "user", :ms 0, :form ":end"}
+(map (fn [x] (println "item" x) x) (list 1 2 3)) :end
+   {:tag :out, :val "item 1\n"}
+   {:tag :ret, :val "(item 2\n1 item 3\n2 3)", :ns "user", :ms 1, :form "(map (fn [x] (println \"item\" x) x) (list 1 2 3))"}
+   {:tag :ret, :val ":end", :ns "user", :ms 0, :form ":end"}
+(pmap (fn [x] (Thread/sleep (* 50 x)) (println "item" x) x) (range 20)) :end
+   {:tag :out, :val "item 0\n"}
+   no answer for 5 s: HANG
+taps of the whole program after that: 0 of 3 delivered
+clojure-agent-send-off-pool-18 #object[java.lang.Thread$State 0x13d4992d BLOCKED] | [clojure.core.server$io_prepl$fn__9436 invoke server.clj 290]
+Clojure Connection p30 3 #object[java.lang.Thread$State 0x302f7971 WAITING] | [jdk.internal.misc.Unsafe park Unsafe.java -2]
+clojure.core/tap-loop #object[java.lang.Thread$State 0x13d4992d BLOCKED] | [clojure.core.server$io_prepl$fn__9436 invoke server.clj 290]

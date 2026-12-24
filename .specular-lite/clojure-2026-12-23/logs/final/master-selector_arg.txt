@@ -1,0 +1,7 @@
+1.13.0-master-SNAPSHOT
+{:a 1, :b 2} => ({:a 1} {:a 1, :b 2} {:b 2} nil)
+5 => ({} 5 ClassCastException {:a nil})
+"abc" => ({} abc ClassCastException {:a nil})
+[1 2] => ({} [1 2] ClassCastException {:a nil})
+#{:a} => ({:a :a} #{:a} ClassCastException nil)
+nil => (nil nil nil {:a nil})

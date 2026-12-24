@@ -1,0 +1,5 @@
+clojure 1.12.8
+double (range 0.0 300.0)      expected 300 elements; rounds 20000 ; rounds with a truncated reading: 37 ; still truncated when re-read afterwards: 12 ; example: [256 300 300 300] ; ms 859
+ratio  (range 0 10 1/30)      expected 300 elements; rounds 20000 ; rounds with a truncated reading: 15 ; still truncated when re-read afterwards: 11 ; example: [96 96 96 300] ; ms 2061
+bigint (range 0N 300N)        expected 300 elements; rounds 20000 ; rounds with a truncated reading: 10 ; still truncated when re-read afterwards: 8 ; example: [64 64 300 64] ; ms 947
+long   (range 300) [control]  expected 300 elements; rounds 20000 ; rounds with a truncated reading: 0 ; still truncated when re-read afterwards: 0 ; example: nil ; ms 919

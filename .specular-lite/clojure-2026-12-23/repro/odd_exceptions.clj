@@ -1,0 +1,14 @@
+;; Clojure's error tools with unusual but legal exceptions: no stack trace (the JVM leaves it out in hot code), no message, long cause chain, compiler errors without a cause trace
+(println (clojure-version))
+(require 'clojure.stacktrace 'clojure.main 'clojure.repl 'clojure.test 'clojure.datafy 'clojure.pprint)
+(def none (make-array StackTraceElement 0))
+(defn bare [^Throwable e] (.setStackTrace e none) e)
+(def cases {:hotspot-npe #(bare (NullPointerException.)) :bare-with-cause #(bare (RuntimeException. "a" (bare (ClassCastException.)))) :bare-ex-info #(bare (ex-info "x" {:a 1})) :nil-message-ex-info #(ex-info nil {}) :syntax-with-bare-cause #(try (eval '(let [x (throw (user/bare (NullPointerException.)))] x)) (catch Throwable e e))
+  :macro-throws-bare #(try (eval '(do (defmacro mm [] (throw (user/bare (NullPointerException.)))) (mm))) (catch Throwable e e)) :no-class-frames #(let [e (RuntimeException. "x")] (.setStackTrace e (into-array StackTraceElement [(StackTraceElement. "a.B" "c" nil -1) (StackTraceElement. "" "" "" -2)])) e) :chain-3000 #(reduce (fn [c i] (RuntimeException. (str i) c)) nil (range 3000)) :suppressed #(doto (RuntimeException. "s") (.addSuppressed (bare (Error.)))) :stack-overflow #(try ((fn f [x] (inc (f x))) 1) (catch Throwable e e)) :spec-like #(ex-info "m" {:clojure.error/phase :execution})
+  :reader-bare #(try (read-string "(") (catch Throwable e (bare e))) :compiler-ex #(clojure.lang.Compiler$CompilerException. "f.clj" 1 2 (bare (NullPointerException.))) :compiler-ex-nil-source #(clojure.lang.Compiler$CompilerException. nil 0 0 (RuntimeException.)) :ex-data-odd #(ex-info "x" (sorted-map 1 2 3 4)) :ex-data-lazy-throws #(ex-info "x" {:s (map (fn [_] (throw (Error. "lazy"))) [1])})})
+(def tools {:Throwable->map #(Throwable->map %) :triage #(clojure.main/ex-triage (Throwable->map %)) :err->msg #(clojure.main/err->msg %) :repl-caught #(clojure.main/repl-caught %) :prn #(prn %) :datafy #(clojure.datafy/datafy %) :pst #(clojure.repl/pst %) :stacktrace #(clojure.stacktrace/print-stack-trace %) :cause-trace #(clojure.stacktrace/print-cause-trace %)
+  :test-error #(clojure.test/do-report {:type :error :message "m" :expected 1 :actual %}) :test-is #(clojure.test/is (throw %)) :thrown-with-msg #(clojure.test/is (thrown-with-msg? Throwable #"zzz" (throw %))) :pprint #(clojure.pprint/pprint %) :pprint-map #(clojure.pprint/pprint (Throwable->map %)) :str #(str %)})
+(doseq [[c mk] cases [t f] tools]
+  (let [e (mk) w (java.io.StringWriter.)]
+    (try (binding [*out* w *err* w clojure.test/*test-out* w] (f e)) (catch Throwable x (println "   " c t "throws" (.getSimpleName (class x)) (let [m (str (ex-message x))] (subs m 0 (min 110 (count m)))) "| at" (str (first (remove #(re-find #"^java|RT|Numbers" (.getClassName ^StackTraceElement %)) (.getStackTrace x)))))))))
+(println (* (count cases) (count tools)) "combinations")

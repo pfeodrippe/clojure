@@ -1,0 +1,6 @@
+clojure 1.12.8
+pool active 0 queued 0 | exceptions seen by the senders 0
+agents with actions that nobody will run: 42 of 50 | actions waiting for ever: 838
+one of them: agent-error nil | state 1
+after two more sends on Clojure's own pools, await-for 2 s returns false | state 1
+restart-agent: Agent does not need a restart

@@ -1,0 +1,9 @@
+1.12.8
+(bigdec 1)                      1M
+(str (bigdec 5))                "5"
+(bigdec 9007199254740993)       9007199254740993M
+(bigdec Long/MAX_VALUE)         9223372036854775807M
+(== n (bigdec n)) for a card number [true 4111111111111111113M]
+(map bigdec [1 10 100]) joined  1,10,100
+sum of cents kept as longs      18014398509481986M
+random longs changed by bigdec: 0 of 1000000

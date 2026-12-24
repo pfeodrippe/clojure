@@ -1,0 +1,2 @@
+1.12.6
+transaction returned :committed , account: {:open true, :paid 0, :touched true} , open accounts now seen: 0

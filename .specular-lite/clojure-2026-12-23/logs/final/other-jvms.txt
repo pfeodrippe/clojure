@@ -1,0 +1,54 @@
+G1 (default)     range_race           2 2 0 
+G1 (default)     extend_race          17
+G1 (default)     multifn_hier         {:admin 1999715, :guest 285} {:guest 1999743, :admin 257} 
+G1 (default)     delay_poison         2364
+G1 (default)     lazy_in_tx           247
+G1 (default)     pprint_dup           162 with a text twice, 194 with too many characters,   0 with too few
+G1 (default)     proxy_super          64 35 31 
+G1 (default)     commute_retry_limit  3
+G1 (default)     lazy_shared          shared seqs 177432 wrong {}
+ZGC              range_race           29 3 18 
+ZGC              extend_race          19
+ZGC              multifn_hier         {:admin 1999329, :guest 671} {:guest 1999293, :admin 707} 
+ZGC              delay_poison         2773
+ZGC              lazy_in_tx           169
+ZGC              pprint_dup           167 with a text twice, 197 with too many characters,   0 with too few
+ZGC              proxy_super          160 2 5 
+ZGC              commute_retry_limit  3
+ZGC              lazy_shared          shared seqs 152316 wrong {}
+Parallel         range_race           24 20 1 
+Parallel         extend_race          16
+Parallel         multifn_hier         {:admin 1999879, :guest 121} {:guest 1999876, :admin 124} 
+Parallel         delay_poison         3655
+Parallel         lazy_in_tx           155
+Parallel         pprint_dup           171 with a text twice, 195 with too many characters,   0 with too few
+Parallel         proxy_super          39 38 512 
+Parallel         commute_retry_limit  3
+Parallel         lazy_shared          shared seqs 163068 wrong {}
+C1 only          range_race           7 0 1 
+C1 only          extend_race          7
+C1 only          multifn_hier         {:admin 1999603, :guest 397} {:guest 1999585, :admin 415} 
+C1 only          delay_poison         1048
+C1 only          lazy_in_tx           10
+C1 only          pprint_dup           189 with a text twice, 200 with too many characters,   0 with too few
+C1 only          proxy_super          25 11 3 
+C1 only          commute_retry_limit  3
+C1 only          lazy_shared          shared seqs 104952 wrong {}
+C2 only          range_race           1 4 3 
+C2 only          extend_race          20
+C2 only          multifn_hier         {:admin 1999675, :guest 325} {:guest 1999751, :admin 249} 
+C2 only          delay_poison         3094
+C2 only          lazy_in_tx           834
+C2 only          pprint_dup           160 with a text twice, 194 with too many characters,   0 with too few
+C2 only          proxy_super          244 1140 40 
+C2 only          commute_retry_limit  2
+C2 only          lazy_shared          shared seqs 157908 wrong {}
+2nd, Shenandoah  range_race           19 1 2 
+2nd, Shenandoah  extend_race          48
+2nd, Shenandoah  multifn_hier         {:admin 1999273, :guest 727} {:guest 1999164, :admin 836} 
+2nd, Shenandoah  delay_poison         3037
+2nd, Shenandoah  lazy_in_tx           231
+2nd, Shenandoah  pprint_dup           178 with a text twice, 192 with too many characters,   0 with too few
+2nd, Shenandoah  proxy_super          337 28 16 
+2nd, Shenandoah  commute_retry_limit  3
+2nd, Shenandoah  lazy_shared          shared seqs 154308 wrong {}

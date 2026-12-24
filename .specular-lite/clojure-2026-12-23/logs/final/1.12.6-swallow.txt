@@ -1,4 +1,4 @@
 clojure 1.12.6
-a 53467 b 62243 | both should be equal: every committed transaction adds one to each
-caught inside the body: {RetryEx 26533}
-thrown out of dosync: {IllegalStateException: No transaction running 17757}
+a 54988 b 63181 | both should be equal: every committed transaction adds one to each
+caught inside the body: {RetryEx 25012}
+thrown out of dosync: {IllegalStateException: No transaction running 16819}

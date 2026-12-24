@@ -1,0 +1,15 @@
+1.13.0-master-SNAPSHOT
+another transaction has altered the ref and runs for 5 ms
+  commute    [:ok 7 :ms] attempts 3836 final value 2
+  alter      [:ok 7 :ms] attempts 2 final value 2
+another transaction has altered the ref and runs for 20 ms
+  commute    [RuntimeException: Transaction failed after reaching retry limit 8 :ms] attempts 10000 final value 1
+  alter      [:ok 30 :ms] attempts 2 final value 2
+another transaction has altered the ref and runs for 100 ms
+  commute    [RuntimeException: Transaction failed after reaching retry limit 6 :ms] attempts 10000 final value 1
+  alter      [:ok 107 :ms] attempts 2 final value 2
+another transaction has altered the ref and runs for 500 ms
+  commute    [RuntimeException: Transaction failed after reaching retry limit 5 :ms] attempts 10000 final value 1
+  alter      [:ok 503 :ms] attempts 6 final value 2
+two threads, no sleep, 3 s of: A (dosync (alter a inc) (commute b inc))   B (dosync (commute a inc) (alter b inc))
+    committed 3365607 final values 3365607 3365607 thrown {}

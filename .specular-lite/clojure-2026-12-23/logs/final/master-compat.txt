@@ -1,0 +1,15 @@
+1.13.0-master-SNAPSHOT
+(apply merge {} (map (fn [x] [x (inc x)]) (range 3))) 
+   => IllegalArgumentException: Don't know how to create ISeq from: java.lang.Long
+(merge {:a 1} (first {:b 2})) 
+   => IllegalArgumentException: Don't know how to create ISeq from: clojure.lang.Keyword
+(assoc (merge nil (java.util.HashMap. {"a" 1})) "b" 2) 
+   => ClassCastException: class java.util.HashMap cannot be cast to class clojure.lang.Associative (java.util.HashMap is in module java.base of loader 'bootstrap'; clojure.lang.Associative is in unnamed module of loader 'app')
+(select-keys (into (sorted-map-by (fn* [p1__163# p2__164#] (compare (.toLowerCase p1__163#) (.toLowerCase p2__164#)))) {"Content-Type" "x"}) ["content-type"]) 
+   => {"content-type" "x"}  PersistentArrayMap
+(do (defmulti kind class) (defmethod kind clojure.lang.ILookup [_] :lookup) (defmethod kind java.util.Set [_] :set) (kind #{1})) 
+   => IllegalArgumentException: Multiple methods in multimethod 'kind' match dispatch value: class clojure.lang.PersistentHashSet -> interface clojure.lang.ILookup and interface java.util.Set, and neither is preferred
+(do (defprotocol Kind (kind2 [x])) (extend-protocol Kind clojure.lang.ILookup (kind2 [_] :lookup) java.util.Collection (kind2 [_] :coll)) (kind2 #{1})) 
+   => :lookup  Keyword
+(let [{:keys [path handler], :or {handler (if path :with-path :without)}} {}] handler) 
+   => RuntimeException: Unable to resolve symbol: path in this context

@@ -27,3 +27,45 @@
 - REPRODUCED (low): require :reload-all loads the code inside a dosync (core.clj:6190): await throws, top-level sends are held: reload_all.clj.
 - 15:49 All reproductions rerun on master and 1.12.6 (logs/final). Parallel eval, reducers/fold and prepl under load: nothing. MultiFn with thread-bound hierarchies reproduced (multifn_hier.clj, multifn.tla). Mailing list: "STM ... deadlock-free".
 - Report finished, state files deleted, no process of mine left. Ended early: remaining subjects known, documented or off the ordinary path.
+
+## Continued, 16:02
+- 16:02:07 started (EST). Target: same build (`fa861c4e`), compared with the 1.12.6 jar.
+- 16:03-16:20 commits since 1.12 read one by one (core.clj, compiler, collections, RT, reflector, deftype, io, pprint, walk, server). Form-by-form comparison with 1.12.6 (`a local script`).
+  Found: bigdec of integers goes through double; hinted macro call around recur/set! no longer compiles; `:or` confuses key symbol with local; io/copy File<->Path missing; zip Path unsupported in copy.
+- 16:15 Clojure's own suite on master: 825 tests, 26,089 assertions, 0 failures (logs/final/suite-master.txt). First run had 1 error only because my copy lacked readme.txt.
+- Reflector.getMethods compared over 93,864 (class, name, arity) of the JDK: no signature lost or gained.
+- 16:13 939 namespaces of 116 libraries from the local Maven cache loaded on both versions: 837 ok on 1.12.6, 836 on master. The one that broke: reitit.ring (`:or` default naming a sibling).
+- 16:16-18:44 paused (usage limit). 18:44:59 started again; end at 21:30.
+- 18:45-18:48 bugs 23-27 confirmed with programs in repro/ and written to report.md. Third-party collections (ordered, int-map, rrb-vector, ham-fisted, priority-map, clj-tuple, potemkin) compared: only rrb-vector and clj-tuple lose metadata.
+- 18:49-18:56 bugs 28-31, table of all locks. Ruled out: MultiFn read->write upgrade by lazy dispatch values.
+- 19:05 bug 32 (commute retry limit), found while looking at trace rejections 61/265
+- 19:13 bug 33 (ensure waits with its read locks held), found by a recording that did not end
+- 19:19 bug 34 (pprint writes inside dosync)
+- 19:21 bug 35 (REQUIRE_LOCK and class initialization); parallel plain require: known
+- 19:23 subject 5: det_*.clj (1,3,4,9,10 forced; 5 repeated until seen)
+- 19:29 subject 4 done (6 JVM settings, all races on all), bug 36 (proxy-super), 37 (case); now model comparisons of printing, hashing, reader
+- 19:35 bugs 38 (MIN_VALUE), 39 (set/join)
+- 19:40 models compared with real code: numbers, transducers, sorted/sets/zip/walk/strings, Java interfaces, 100,000 random compiled programs (only known CLJ-2521, CLJ-2641)
+- 19:43 bug 40 (AOT class name clash). Serialization of 102 kinds, records, 65,568 calls of all arities: nothing new
+- 19:43 MC_core3 with MaxTries=2 passes on the corrected STM model: 17,119,109/6,327,710 states, depth 87, 2 min 30 s; instants compared with java.time (only the known Julian calendar before 1582)
+- 19:47 bug 41 (r/flatten and reduced); one STM trace of seed 202 rejected, looking
+- 19:48 6th correction to stm.tla: running() is checked before the wait for the read lock (a stopped transaction can finish that operation). The rejected recording is accepted now
+- 19:53 bug 42 (param-tags and bridge methods)
+- 19:58 trace validation on the final model: STM 6,000/6,000 (458,699 events, 10 seeds), lazy seqs 5,000/5,000 (91,565 events); altered recordings rejected 400/400 and 499/500 (the one left: identity of an object nobody reads again, checked). Random nesting: 548,000 programs, no hang
+- 20:01 bug 43 (alter-var-root on virtual threads, JDK 21-23)
+- 20:05 differential run master/1.12.6: 57,000 random programs, only merge with a pair and CLJ-1548 differ
+- 20:09 bug 44 (multimethod order with classes); all configurations pass on the final STM model (MC_mix3 50,577,747/18,923,943, depth 104). r/fold nested in delays: 243,216 rounds, nothing
+- 20:19 bug 45 (class initialization cycle Numbers/RT at the first use from two threads)
+- 20:20 #35: checked with jstack, no deadlock report
+- 20:21 dynamic bindings vs pure model: no difference (the first difference was my model of bound-fn)
+- 20:25 started MC_core3 with MaxTries 3 on the final model, limit 35 min. Also: drop/stream model (1,080,000 checks, only CLJ-2787), locking/try model (8,000 programs, nothing), spliterators (60,000 runs: known CLJ-3009, and no ORDERED flag on sorted sets/maps/queues)
+- 20:25 report section 4 filled in
+- 20:29 bug 46 (underive throws)
+- 20:29 bug 46 (underive throws), found by dispatch_model.clj. drop/stream, spliterator, locking, dynamic binding and dispatch models: nothing else new
+- 20:30 the user asked for one report: the second folder is merged into this one, the wrong statements are corrected where they stood, stm.tla is the corrected model, all its configurations run again with the same verdicts
+- 20:41 bug 47 (cycle of causes). for/doseq, zippers, math and bit functions, range at the ends of long, leaks: nothing else new (CLJ-1152, CLJ-2762 known)
+- 20:42 bug 47, second form: ex-info with a sorted map
+- 20:44 MC_core3 with 3 tries stopped unfinished (49 million distinct states, no violation). Interrupts on the real code: nothing. Final run of all reproductions started
+- 21:02 ask/15073 on JDK 25 with Shenandoah: call sites hammered, nothing. Checked determinismo's own analysis of Clojure (ensure; close to bug 33) and why it can't settle this one. gvec, reduce-kv, data/diff, watches: only CLJ-3005
+- 21:08 1.12.8 is the current release (not 1.12.6): all reproductions run on it, same verdicts, now the reference in the report
+- 21:16 JDK 25: comparisons as on JDK 23. Work files deleted, report finished

@@ -1,0 +1,16 @@
+;; clojure.java.process and clojure.java.shell from several threads: is all output there, and the right exit code?  exec_many.clj ROUNDS
+(println (clojure-version))
+(require '[clojure.java.process :as p] '[clojure.java.shell :as sh] '[clojure.string :as s])
+(def rounds (parse-long (or (first *command-line-args*) "60"))) (def bad (atom {})) (def n (atom 0))
+(defn ck [k got want] (swap! n inc) (when (not= got want) (swap! bad update k (fn [[c e]] [(inc (or c 0)) (or e (let [f #(let [x (pr-str %)] (subs x (max 0 (- (count x) 80))))] [(f got) (f want)]))]))))
+(def lines (str (s/join "\n" (range 1 20001)) "\n"))
+(defn once [i]
+  (ck :exec (p/exec "/bin/echo" (str i)) (str i "\n")) (ck :exec-long (p/exec "/usr/bin/seq" "1" "20000") lines)
+  (ck :exec-fails (try (p/exec "/bin/sh" "-c" "exit 3") (catch Throwable e :threw)) :threw)
+  (let [c (p/start "/bin/cat")] (with-open [w (p/stdin c)] (.write w (.getBytes ^String lines))) (ck :cat (slurp (p/stdout c)) lines) (ck :cat-exit @(p/exit-ref c) 0))
+  (let [c (p/start {:err :stdout} "/bin/sh" "-c" "seq 1 20000 >&2; exit 5")] (ck :err-to-out (slurp (p/stdout c)) lines) (ck :exit5 @(p/exit-ref c) 5))
+  (let [c (p/start "/bin/sh" "-c" "seq 1 20000; seq 1 20000 >&2") e (future (slurp (p/stderr c)))] (ck :both-out (slurp (p/stdout c)) lines) (ck :both-err @e lines))
+  (ck :sh (sh/sh "/bin/sh" "-c" "cat; seq 1 20000 >&2; exit 4" :in lines) {:exit 4 :out lines :err lines}) (ck :sh-unread (:exit (sh/sh "/usr/bin/true" :in lines)) 0)
+  (let [f (java.io.File/createTempFile "exec" "txt")] (ck :to-file (do @(p/exit-ref (p/start {:out (p/to-file f)} "/usr/bin/seq" "1" "20000")) (slurp f)) lines) (ck :append (do @(p/exit-ref (p/start {:out (p/to-file f :append true)} "/bin/echo" "x")) (slurp f)) (str lines "x\n")) (ck :from-file (let [c (p/start {:in (p/from-file f)} "/usr/bin/wc" "-l")] (s/trim (slurp (p/stdout c)))) "20001") (.delete f)))
+(run! #(.join ^Thread %) (mapv (fn [t] (doto (Thread. #(dotimes [i rounds] (once (+ i (* 1000 t))))) .start)) (range 4)))
+(println @n "checks; wrong:" @bad) (shutdown-agents)

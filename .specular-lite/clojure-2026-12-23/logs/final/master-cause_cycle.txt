@@ -1,0 +1,8 @@
+1.13.0-master-SNAPSHOT
+    java: .printStackTrace                         ends
+    clojure.test: an exception in a test           java.lang.Error 3,000,000 chars written
+    clojure.stacktrace/root-cause                  still running after 8 s
+    clojure.stacktrace/print-cause-trace           java.lang.Error 3,000,000 chars written
+    clojure.repl/pst                               java.lang.StackOverflowError 
+    clojure.main/repl-caught (what a REPL calls)   still running after 8 s
+    Throwable->map, (prn e)                        still running after 8 s

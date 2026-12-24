@@ -1,3 +1,3 @@
 clojure 1.13.0-master-SNAPSHOT
-rounds 20000 | rounds where a finished extension is unusable: 16
-example {:extends? [true true true true], :failing-calls [No implementation of method: :bar of protocol: #'user/P found for class: java.lang.Double]}
+rounds 20000 | rounds where a finished extension is unusable: 44
+example {:extends? [true true true true], :failing-calls [No implementation of method: :foo of protocol: #'user/P found for class: java.lang.Long No implementation of method: :foo of protocol: #'user/P found for class: java.lang.Double No implementation of method: :foo of protocol: #'user/P found for class: java.lang.Character No implementation of method: :bar of protocol: #'user/P found for class: java.lang.Long No implementation of method: :bar of protocol: #'user/P found for class: java.lang.Double No implementation of method: :bar of protocol: #'user/P found for class: java.lang.Character No implementation of method: :baz of protocol: #'user/P found for class: java.lang.Long No implementation of method: :baz of protocol: #'user/P found for class: java.lang.Double]}

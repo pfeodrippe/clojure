@@ -1,0 +1,2 @@
+1.12.8
+round 1285 : four threads count one (range 0.0 300.0): [288 300 300 300]

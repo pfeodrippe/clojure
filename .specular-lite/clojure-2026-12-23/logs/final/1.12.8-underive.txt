@@ -1,0 +1,4 @@
+1.12.8
+    parents of ::square: #{:user/rectangle :user/shape}
+    (underive h ::red ::color): throws: :user/square already has :user/shape as ancestor
+    {:throws 1028, :fine 972}

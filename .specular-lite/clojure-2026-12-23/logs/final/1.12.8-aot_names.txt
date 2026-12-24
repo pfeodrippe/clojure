@@ -1,0 +1,10 @@
+from source:
+names.dash [[:row-count 3] [:row_count for SQL]]
+names.upper [[:button a] [:Button-component {}]]
+names.twice [:second [:first 1]]
+names.wrap [:outer [:inner 1]]
+after AOT:
+names.dash [[:row_count for SQL] [:row_count for SQL]]
+names.upper java.lang.NoClassDefFoundError: names/upper$button (wrong name: names/upper$Button)
+names.twice java.lang.StackOverflowError
+names.wrap [:outer [:inner 1]]

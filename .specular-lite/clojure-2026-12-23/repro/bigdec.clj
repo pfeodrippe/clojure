@@ -1,0 +1,11 @@
+;; 23. bigdec sends every Long, Integer, Short and Byte through double (core.clj:3711, CLJ-2930)
+(println (clojure-version))
+(println "(bigdec 1)                     " (pr-str (bigdec 1)))
+(println "(str (bigdec 5))               " (pr-str (str (bigdec 5))))
+(println "(bigdec 9007199254740993)      " (pr-str (bigdec 9007199254740993)))
+(println "(bigdec Long/MAX_VALUE)        " (pr-str (bigdec Long/MAX_VALUE)))
+(println "(== n (bigdec n)) for a card number" (let [n 4111111111111111113] [(== n (bigdec n)) (bigdec n)]))
+(println "(map bigdec [1 10 100]) joined " (clojure.string/join "," (map bigdec [1 10 100])))
+(println "sum of cents kept as longs     " (reduce + (map bigdec [9007199254740993 9007199254740993])))
+(let [r (java.util.Random. 1) n 1000000]
+  (println "random longs changed by bigdec:" (count (remove #(== % (bigdec %)) (repeatedly n #(.nextLong r)))) "of" n))

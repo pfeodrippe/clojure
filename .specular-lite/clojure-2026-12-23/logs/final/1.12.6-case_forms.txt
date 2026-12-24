@@ -1,0 +1,11 @@
+1.12.6
+2147483647 with other ints near it, or alone, does not compile:
+  (case 5 2147483647 :max :other) => ArrayIndexOutOfBoundsException: Index 1 out of bounds for length 1
+  (case 5 2147483647 :max 2147483646 :before :other) => ArrayIndexOutOfBoundsException: Index 2 out of bounds for length 2
+  (case 5 2147483647 :max 0 :zero :other) => :other
+a constant that equals the common, negative hash of two other constants is lost (2147483648 and -2147483649 both hash to -2147483648):
+  (case -2147483648 -2147483648 :c :none) => :c
+  (case -2147483648 2147483648 :a -2147483649 :b -2147483648 :c :none) => :none
+known (CLJ-2275 describes it for vectors): a negative Integer, Short or Byte is not found if one constant is not an int
+  (case (int -1) -1 :found 5 :five :none) => :found
+  (case (int -1) -1 :found x :x :none) => :none

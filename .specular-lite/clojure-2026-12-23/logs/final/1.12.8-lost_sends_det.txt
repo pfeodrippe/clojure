@@ -1,0 +1,35 @@
+clojure 1.12.8
+A. watch transaction retried 1 time(s): ref 1 agent actions run 0 (expected 1)
+B. watch transaction aborted, exception handled in the watch: ref 1 agent actions run 0 (expected 1)
+C. watch throws: dosync threw watch | ref 1 agent actions run 0 (expected 1)
+D. control, watch transaction commits first time: ref 1 agent actions run 1 (expected 1)
+E. send-via a calling-thread executor: dosync threw class java.util.ConcurrentModificationException | runs [:ag1 :ag2 :ag1] (expected [:ag1 :ag2])
+{:clojure.main/message
+ "Execution error (IllegalStateException) at clojure.main/main (main.java:40).\nPop without matching push\n",
+ :clojure.main/triage
+ {:clojure.error/class java.lang.IllegalStateException,
+  :clojure.error/line 40,
+  :clojure.error/cause "Pop without matching push",
+  :clojure.error/symbol clojure.main/main,
+  :clojure.error/source "main.java",
+  :clojure.error/phase :execution},
+ :clojure.main/trace
+ {:via
+  [{:type java.lang.IllegalStateException,
+    :message "Pop without matching push",
+    :at [clojure.lang.Var popThreadBindings "Var.java" 338]}],
+  :trace
+  [[clojure.lang.Var popThreadBindings "Var.java" 338]
+   [clojure.core$pop_thread_bindings invokeStatic "core.clj" 1952]
+   [clojure.main$script_opt invokeStatic "main.clj" 536]
+   [clojure.main$script_opt invoke "main.clj" 531]
+   [clojure.main$main invokeStatic "main.clj" 665]
+   [clojure.main$main doInvoke "main.clj" 617]
+   [clojure.lang.RestFn applyTo "RestFn.java" 140]
+   [clojure.lang.Var applyTo "Var.java" 707]
+   [clojure.main main "main.java" 40]],
+  :cause "Pop without matching push"}}
+
+Execution error (IllegalStateException) at clojure.main/main (main.java:40).
+Pop without matching push
+

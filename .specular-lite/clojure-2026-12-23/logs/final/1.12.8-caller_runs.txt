@@ -1,0 +1,3 @@
+clojure 1.12.8
+200 calls of a function that binds a var and sends to agents: {IllegalStateException: Pop without matching push 200}
+after the inner binding ended, *user* inside the outer binding reads "inner" (expected "outer"); leaving the outer binding: Pop without matching push

@@ -1,0 +1,16 @@
+;; 47. An exception whose causes form a cycle (a caused by b, b caused by a): Java prints it, Clojure's error tools never end
+(println (clojure-version))
+(require 'clojure.stacktrace 'clojure.main 'clojure.repl 'clojure.test)
+(defn cyc [] (let [a (RuntimeException. "retry failed") b (java.io.IOException. "connection lost")] (.initCause b a) (.initCause a b) a))
+(def limit 3000000)
+(defn writer [] (let [n (atom 0)] (proxy [java.io.Writer] [] (write ([x] (when (> (swap! n + (if (string? x) (count x) 1)) limit) (throw (Error. "3,000,000 chars written")))) ([x o l] (when (> (swap! n + l) limit) (throw (Error. "3,000,000 chars written"))))) (flush []) (close []))))
+(defmacro try* [k f] `(let [r# (promise) th# (Thread. nil (fn [] (deliver r# (try (let [w# (java.io.PrintWriter. ^java.io.Writer (writer))] (binding [*out* w# *err* w# clojure.test/*test-out* w#] ~f) "ends") (catch Throwable e# (str (.getName (class e#)) " " (ex-message e#)))))) ~k)]
+   (.setDaemon th# true) (.start th#) (println (format "    %-46s %s" ~k (deref r# 8000 "still running after 8 s")))))
+(try* "java: .printStackTrace" (.printStackTrace ^Throwable (cyc) ^java.io.PrintWriter *out*))
+(try* "clojure.test: an exception in a test" (clojure.test/do-report {:type :error :message "x" :expected 1 :actual (cyc)}))
+(try* "clojure.stacktrace/root-cause" (clojure.stacktrace/root-cause (cyc)))
+(try* "clojure.stacktrace/print-cause-trace" (clojure.stacktrace/print-cause-trace (cyc)))
+(try* "clojure.repl/pst" (clojure.repl/pst (cyc)))
+(try* "clojure.main/repl-caught (what a REPL calls)" (clojure.main/repl-caught (cyc)))
+(try* "Throwable->map, (prn e)" (prn (cyc)))
+(System/exit 0)

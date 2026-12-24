@@ -1,0 +1,5 @@
+(ns names.twice)
+(defn f [x] [:first x])
+(def saved f)
+(defn f [x] [:second (saved x)])
+(defn run [] (f 1))

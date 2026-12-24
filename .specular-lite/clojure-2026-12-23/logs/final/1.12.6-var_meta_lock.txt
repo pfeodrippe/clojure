@@ -1,0 +1,6 @@
+1.12.6
+the same start function called outside alter-var-root                              : :ok
+(alter-var-root #'system start), start compiles code that mentions `system` in pmap : HANG at clojure.lang.LazySeq.force(LazySeq.java:50)
+(alter-meta! #'config ...) that reads (meta #'config) in a future                  : HANG at clojure.lang.AFn.applyToHelper(AFn.java:154)
+two atoms, alter-meta! on each reads the metadata of the other, two threads         : HANG at clojure.lang.AFn.applyToHelper(AFn.java:152)
+compiling (inc slow) while another thread is in a 3 s alter-var-root takes 3005 ms

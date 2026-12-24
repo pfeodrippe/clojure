@@ -1,0 +1,18 @@
+ask/15073 on Temurin 25.0.5.1, Shenandoah, ARM64
+kw_callsite.clj (master), default heuristics, 64 virtual threads: 204241400 calls, collections 2641, wrong 0
+the same with ShenandoahGCHeuristics=aggressive: 119074800 calls, collections 4441, wrong 0
+kw_churn.clj (1.12.6):
+== -XX:+UseShenandoahGC
+1.12.6 25.0.5.1 [Shenandoah Pauses Shenandoah Cycles]
+22768 functions compiled and used, collections 3188 wrong 0
+== -XX:+UseShenandoahGC -XX:ShenandoahGCMode=generational
+1.12.6 25.0.5.1 [Shenandoah Pauses Shenandoah Cycles]
+24401 functions compiled and used, collections 4816 wrong 0
+== -XX:+UseShenandoahGC -XX:+UnlockDiagnosticVMOptions -XX:ShenandoahGCHeuristics=aggressive
+1.12.6 25.0.5.1 [Shenandoah Pauses Shenandoah Cycles]
+21299 functions compiled and used, collections 4542 wrong 0
+== -XX:+UseShenandoahGC -XX:TieredStopAtLevel=1
+1.12.6 25.0.5.1 [Shenandoah Pauses Shenandoah Cycles]
+20928 functions compiled and used, collections 3856 wrong 0
+done
+Wed 23 Dec 2026 21:06:29 EST

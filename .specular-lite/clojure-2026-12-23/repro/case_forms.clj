@@ -1,0 +1,13 @@
+;; 37. two defects of `case`
+(println (clojure-version))
+(defmacro show [form] `(println " " '~form "=>" (try (eval '~form) (catch Throwable t# (let [c# (or (ex-cause t#) t#)] (str (.getSimpleName (class c#)) ": " (ex-message c#)))))))
+(println "2147483647 with other ints near it, or alone, does not compile:")
+(show (case 5 2147483647 :max :other))
+(show (case 5 2147483647 :max 2147483646 :before :other))
+(show (case 5 2147483647 :max 0 :zero :other))
+(println "a constant that equals the common, negative hash of two other constants is lost (2147483648 and -2147483649 both hash to -2147483648):")
+(show (case -2147483648 -2147483648 :c :none))
+(show (case -2147483648 2147483648 :a -2147483649 :b -2147483648 :c :none))
+(println "known (CLJ-2275 describes it for vectors): a negative Integer, Short or Byte is not found if one constant is not an int")
+(show (case (int -1) -1 :found 5 :five :none))
+(show (case (int -1) -1 :found "x" :x :none))

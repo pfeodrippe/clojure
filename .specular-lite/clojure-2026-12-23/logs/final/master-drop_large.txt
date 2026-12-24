@@ -1,0 +1,9 @@
+1.13.0-master-SNAPSHOT
+    [1 2 3]          ((drop 3000000000 => ArithmeticException: integer overflow) (drop 9223372036854775807 => ArithmeticException: integer overflow) (drop ##Inf => IllegalArgumentException: Value out of range for long: Infinity))
+    (range 5)        ((drop 3000000000 => ArithmeticException: integer overflow) (drop 9223372036854775807 => ArithmeticException: integer overflow) (drop ##Inf => IllegalArgumentException: Value out of range for long: Infinity))
+    (repeat 5 1)     ((drop 3000000000 => ArithmeticException: integer overflow) (drop 9223372036854775807 => ArithmeticException: integer overflow) (drop ##Inf => IllegalArgumentException: Value out of range for long: Infinity))
+    (seq "abc")      ((drop 3000000000 => ArithmeticException: integer overflow) (drop 9223372036854775807 => ArithmeticException: integer overflow) (drop ##Inf => IllegalArgumentException: Value out of range for long: Infinity))
+    {1 2}            ((drop 3000000000 => ArithmeticException: integer overflow) (drop 9223372036854775807 => ArithmeticException: integer overflow) (drop ##Inf => IllegalArgumentException: Value out of range for long: Infinity))
+    '(1 2)           ((drop 3000000000 => []) (drop 9223372036854775807 => []) (drop ##Inf => []))
+    (map inc [1 2])  ((drop 3000000000 => []) (drop 9223372036854775807 => []) (drop ##Inf => []))
+    #{1 2}           ((drop 3000000000 => []) (drop 9223372036854775807 => []) (drop ##Inf => []))

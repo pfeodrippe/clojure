@@ -1,0 +1,7 @@
+1.12.8
+(let [id :user/id {id id, :or {id 0}} #:user{:id 7}] id) 
+   => 7
+(let [k :name {v k, k :k, :or {k :none}} {}] [v k]) 
+   => [nil :none]
+(let [other :name {v other, k :k, :or {k :none}} {}] [v k]) 
+   => [nil :none]

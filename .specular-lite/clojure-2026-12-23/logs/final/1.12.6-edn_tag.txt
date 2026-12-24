@@ -1,0 +1,5 @@
+1.12.6
+(clojure.edn/read-string {:readers {(quote é) inc}} "#é 1") => 2
+(clojure.edn/read-string {:readers {(quote λ) inc}} "#λ 1") => java.lang.ArrayIndexOutOfBoundsException: Index 955 out of bounds for length 256
+(clojure.edn/read-string {:default tagged-literal} "#日本/x 1") => java.lang.ArrayIndexOutOfBoundsException: Index 26085 out of bounds for length 256
+(binding [*data-readers* {(quote λ) inc}] (read-string "#λ 1")) => java.lang.ArrayIndexOutOfBoundsException: Index 955 out of bounds for length 256

@@ -30,13 +30,14 @@ ghosts == <<log, incs, committed, disp, bad>>
 
 Prefix(s) == s
 OpsOf(p) == {p[i] : i \in 1..Len(p)}
-SendIds == {<<t, d, i>> : t \in Threads, d \in 0..1, i \in 1..4}
+SendIds == {<<t, d, i>> : t \in Threads, d \in 0..1, i \in 1..8}
 
 EmptyTx == [vals |-> <<>>, sets |-> {}, comm |-> <<>>, ens |-> {}, locked |-> {}, ensGhost |-> {}, reads |-> {}, creads |-> {}, own |-> {}]
 
 InitTh == [pc |-> "begin", ip |-> 1, depth |-> 0, status |-> "STOPPED", rp |-> 0, sp |-> 0, tries |-> 0,
            tx |-> EmptyTx, acts |-> <<>>, notify |-> {}, saved |-> {}, todo |-> {}, cp |-> 0, code |-> <<>>, wasEns |-> FALSE,
-           thrown |-> FALSE]
+           thrown |-> FALSE,
+           late |-> FALSE]   \* passed an operation's running() check, then was stopped by another transaction
 
 Init ==
   /\ lastPoint = 0
@@ -62,7 +63,8 @@ MinOf(S) == CHOOSE x \in S : \A y \in S : x <= y
 Op(t) == th[t].code[th[t].ip]
 AtOp(t, k) == th[t].pc = "body" /\ th[t].ip <= Len(th[t].code) /\ Op(t).k = k
 Unowned(t) == [r \in Refs |-> IF tinfo[r] = t THEN None ELSE tinfo[r]]
-Next1(s, t) == [s EXCEPT !.ip = @ + 1, !.pc = "body"]
+Next1(s, t) == [s EXCEPT !.ip = @ + 1, !.pc = "body", !.late = FALSE]
+Checked(t) == Running(t) \/ th[t].late
 
 (* run(): start of an attempt (262-273) *)
 Begin(t) ==
@@ -75,18 +77,27 @@ Begin(t) ==
 (* retryex reaches run()'s catch and finally with done = false (350-386):
    unlock, release ensures, stop(RETRY), actions.clear() *)
 RetryState(t) == [th[t] EXCEPT !.pc = IF th[t].tries + 1 < MaxTries THEN "begin" ELSE "gaveup",
-                               !.tries = @ + 1, !.status = "STOPPED", !.tx = EmptyTx,
+                               !.tries = @ + 1, !.status = "STOPPED", !.tx = EmptyTx, !.late = FALSE,
                                !.acts = IF FixActions THEN SelectSeq(@, LAMBDA a : a \notin th[t].tx.own) ELSE <<>>]
 Unlock(t) == /\ wlock' = [r \in Refs |-> IF wlock[r] = t THEN None ELSE wlock[r]]
              /\ rlock' = [r \in Refs |-> rlock[r] \ {t}]
              /\ tinfo' = Unowned(t)
-Retry(t) == /\ th' = [th EXCEPT ![t] = RetryState(t)]
-            /\ Unlock(t)
+Retry(t) == /\ th' = [th EXCEPT ![t].pc = "failing"]        \* the decision; locks and Info stay visible until RetryStop
+            /\ UNCHANGED <<wlock, rlock, tinfo>>             \* (as one step, two transactions could never stop each other)
+\* after the decision the locks are released and the Info is stopped, in this order (run's finally, 358-366)
+\* or, in blockAndBail, first stopped and (up to 100 ms later) released
+Rest(t) == UNCHANGED <<lastPoint, hist, faults, delay, ghosts>>
+Unlocks(t) == wlock' = [r \in Refs |-> IF wlock[r] = t THEN None ELSE wlock[r]] /\ rlock' = [r \in Refs |-> rlock[r] \ {t}]
+RelFirst(t)  == th[t].pc = "failing" /\ th' = [th EXCEPT ![t].pc = "released"] /\ Unlocks(t) /\ UNCHANGED tinfo /\ Rest(t)
+StopFirst(t) == th[t].pc = "failing" /\ th' = [th EXCEPT ![t].pc = "stopped", ![t].status = "STOPPED"] /\ tinfo' = Unowned(t) /\ UNCHANGED <<wlock, rlock>> /\ Rest(t)
+RetryStop(t) == /\ th[t].pc \in {"released", "stopped"} /\ th' = [th EXCEPT ![t] = RetryState(t)] /\ Unlock(t) /\ Rest(t)
+SetNotRunning(t) == /\ th[t].pc \in {"setLock", "setPut"} /\ ~Running(t) /\ Retry(t)    \* doSet's own check (425)
+                    /\ UNCHANGED <<lastPoint, hist, faults, delay, ghosts>>
 
 (* every operation starts with if(!info.running()) throw retryex *)
 NotRunning(t) ==
   /\ th[t].pc = "body" /\ th[t].ip <= Len(th[t].code) /\ Op(t).k \in {"deref", "alter", "commute", "ensure", "force"}
-  /\ ~Running(t)
+  /\ ~Running(t) /\ ~th[t].late
   /\ Retry(t)
   /\ delay' = IF Op(t).k = "force" /\ delay = "unforced" /\ ~FixDelay THEN "poisoned" ELSE delay
   /\ UNCHANGED <<lastPoint, hist, faults, ghosts>>
@@ -99,7 +110,7 @@ GetBody(t, r, ok(_), fail) ==
           IF c # {} THEN ok(hist[r][MinOf(c)]) ELSE fail
 
 Deref(t) ==
-  /\ AtOp(t, "deref") /\ Running(t)
+  /\ AtOp(t, "deref") /\ Checked(t)
   /\ LET r == Op(t).r
          ok(v) == /\ th' = [th EXCEPT ![t] = [Next1(@, t) EXCEPT !.tx.reads = IF v.pt = -1 THEN @ ELSE @ \cup {<<r, v.pt>>}]]
                   /\ UNCHANGED <<shared, ghosts>>
@@ -109,7 +120,7 @@ Deref(t) ==
 
 (* (force d) where d = (delay @r): Delay.realize keeps any Throwable (Delay.java:42-50) *)
 Force(t) ==
-  /\ AtOp(t, "force") /\ Running(t)
+  /\ AtOp(t, "force") /\ Checked(t)
   /\ LET r == Op(t).r
          ok(v) == /\ th' = [th EXCEPT ![t] = Next1(@, t)] /\ delay' = "value"
                   /\ UNCHANGED <<lastPoint, hist, faults, wlock, rlock, tinfo, ghosts>>
@@ -123,9 +134,9 @@ Force(t) ==
 (* alter = doGet, then doSet (424-436) -> lock (127-159). A guarded alter ("alterIf0") acts only
    if another ref still reads 0: the write-skew shape that ensure is for. *)
 AlterGet(t) ==
-  /\ AtOp(t, "alter") /\ Running(t)
+  /\ AtOp(t, "alter") /\ Checked(t)
   /\ LET r == Op(t).r
-         ok(v) == /\ th' = [th EXCEPT ![t] = [@ EXCEPT !.pc = IF r \in th[t].tx.sets THEN "setPut" ELSE "setLock",
+         ok(v) == /\ th' = [th EXCEPT ![t] = [@ EXCEPT !.pc = IF r \in th[t].tx.sets THEN "setPut" ELSE "setLock", !.late = FALSE,
                                                        !.tx.reads = IF v.pt = -1 THEN @ ELSE @ \cup {<<r, v.pt>>},
                                                        !.cp = v.val,
                                                        !.tx.ens = IF r \in th[t].tx.sets THEN @ ELSE @ \ {r}]]
@@ -147,15 +158,19 @@ SetLock(t) ==       \* tryWriteLock (134) and the checks under it (137-142)
      ELSE /\ wlock' = [wlock EXCEPT ![r] = t]
           /\ th' = [th EXCEPT ![t].pc = IF tinfo[r] \notin {None, t} THEN "setBarge" ELSE "setInstall"]
           /\ UNCHANGED <<lastPoint, hist, faults, rlock, tinfo, delay, ghosts>>
-Kill(o, t2) == [t2 EXCEPT ![o].status = "KILLED"]
+(* An operation checks running() and only then waits for the ref's read lock (397-404, 438-443, 467-476): a transaction
+   that is stopped in between still finishes this operation *)
+MayBeLate(o) == IF th[o].pc = "body" /\ th[o].ip <= Len(th[o].code) /\ Op(o).k \in {"deref", "alter", "commute", "ensure", "force"} THEN BOOLEAN ELSE {FALSE}
+Kill(o, t2, b) == [t2 EXCEPT ![o].status = "KILLED", ![o].late = b]
 SetBarge(t) ==      \* barge (192-203) or blockAndBail (161-173)
   /\ th[t].pc = "setBarge"
   /\ LET r == Op(t).r  o == tinfo[r] IN
      \/ /\ o \notin {None, t} /\ th[t].sp < th[o].sp /\ th[o].status = "RUNNING"     \* bargeTimeElapsed: either way
-        /\ th' = [Kill(o, th) EXCEPT ![t].pc = "setInstall"]
+        /\ \E b \in MayBeLate(o) : th' = [Kill(o, th, b) EXCEPT ![t].pc = "setInstall"]
         /\ tinfo' = Unowned(o)
         /\ UNCHANGED <<lastPoint, hist, faults, wlock, rlock, delay, ghosts>>
-     \/ /\ Retry(t) /\ UNCHANGED <<lastPoint, hist, faults, delay, ghosts>>
+     \/ /\ th' = [th EXCEPT ![t].pc = "failing"] /\ wlock' = [wlock EXCEPT ![r] = None]      \* lock() gives this one back at once (149)
+        /\ UNCHANGED <<rlock, tinfo>> /\ Rest(t)
 SetInstall(t) ==    \* ref.tinfo = info; unlock (151-158); vals.put (434)
   /\ th[t].pc = "setInstall"
   /\ LET r == Op(t).r IN
@@ -166,7 +181,7 @@ SetInstall(t) ==    \* ref.tinfo = info; unlock (151-158); vals.put (434)
 
 (* doCommute (467-491): first use reads the newest value, whatever the read point *)
 Commute(t) ==
-  /\ AtOp(t, "commute") /\ Running(t)
+  /\ AtOp(t, "commute") /\ Checked(t)
   /\ LET r == Op(t).r
          inTx == r \in Dom(th[t].tx.vals)
          c == ReadAt(r, th[t].rp) IN
@@ -182,7 +197,7 @@ Commute(t) ==
 
 (* doEnsure (438-465) *)
 Ensure(t) ==
-  /\ AtOp(t, "ensure") /\ Running(t)
+  /\ AtOp(t, "ensure") /\ Checked(t)
   /\ LET r == Op(t).r IN
      IF r \in th[t].tx.ens THEN th' = [th EXCEPT ![t] = Next1(@, t)] /\ UNCHANGED <<shared, ghosts>>
      ELSE /\ wlock[r] \in {None, t}
@@ -232,14 +247,14 @@ CmtLock(t) ==       \* 285-301
         THEN Retry(t) /\ UNCHANGED <<lastPoint, hist, faults, delay, ghosts>>
         ELSE IF o \notin {None, t}
         THEN \/ /\ th[t].sp < th[o].sp /\ th[o].status = "RUNNING"
-                /\ take(Kill(o, th)) /\ tinfo' = Unowned(o)
+                /\ (\E b \in MayBeLate(o) : take(Kill(o, th, b))) /\ tinfo' = Unowned(o)
                 /\ UNCHANGED <<lastPoint, hist, faults, rlock, delay, ghosts>>
              \/ /\ Retry(t) /\ UNCHANGED <<lastPoint, hist, faults, delay, ghosts>>
         ELSE take(th) /\ UNCHANGED <<lastPoint, hist, faults, rlock, tinfo, delay, ghosts>>
 CmtSets(t) ==       \* 303-307
   /\ th[t].pc = "cmtSets"
   /\ IF th[t].todo = {} THEN th' = [th EXCEPT ![t].pc = "cmtPoint"] /\ UNCHANGED <<shared, ghosts>>
-     ELSE LET r == MinOf(th[t].todo) IN
+     ELSE \E r \in th[t].todo :     \* sets is a HashSet of refs with identity hashes: any order
           IF Free(r) THEN /\ wlock' = [wlock EXCEPT ![r] = t]
                           /\ th' = [th EXCEPT ![t].todo = @ \ {r}, ![t].tx.locked = @ \cup {r}]
                           /\ UNCHANGED <<lastPoint, hist, faults, rlock, tinfo, delay, ghosts>>
@@ -289,7 +304,7 @@ Dispatch(t) ==      \* 375-384
                                        !.depth = 0, !.notify = IF th[t].depth = 1 THEN th[t].saved ELSE {}, !.saved = {}]]
   /\ UNCHANGED <<shared, log, incs, committed, bad>>
 
-Step(t) == \/ Begin(t) \/ NotRunning(t) \/ Deref(t) \/ Force(t) \/ AlterGet(t) \/ SetPut(t) \/ SetLock(t) \/ SetBarge(t) \/ SetInstall(t)
+Step(t) == \/ Begin(t) \/ NotRunning(t) \/ RelFirst(t) \/ StopFirst(t) \/ RetryStop(t) \/ SetNotRunning(t) \/ Deref(t) \/ Force(t) \/ AlterGet(t) \/ SetPut(t) \/ SetLock(t) \/ SetBarge(t) \/ SetInstall(t)
            \/ Commute(t) \/ Ensure(t) \/ Send(t) \/ Throw(t) \/ CommitCAS(t) \/ CmtRelease(t) \/ CmtLock(t) \/ CmtSets(t)
            \/ CmtPoint(t) \/ CmtWrite(t) \/ Finally(t) \/ Notify(t) \/ Dispatch(t)
 Ended(t) == th[t].pc \in {"done", "gaveup", "aborted"}

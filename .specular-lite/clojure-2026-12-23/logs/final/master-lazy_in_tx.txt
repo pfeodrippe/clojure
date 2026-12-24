@@ -1,2 +1,2 @@
 clojure 1.13.0-master-SNAPSHOT
-transactions 5000 | all committed without an exception: true | transactions that silently paid fewer than 10 open accounts: 156 | accounts paid in those: {0 156}
+transactions 5000 | all committed without an exception: true | transactions that silently paid fewer than 10 open accounts: 196 | accounts paid in those: {0 196}

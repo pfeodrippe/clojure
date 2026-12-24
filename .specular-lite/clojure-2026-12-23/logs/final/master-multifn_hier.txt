@@ -1,4 +1,4 @@
 clojure 1.13.0-master-SNAPSHOT
 one thread, :ann is :admin          : {:admin 2000000}
-two threads, :ann is :admin in one   : {:admin 1999749, :guest 251}
-             and :guest in the other : {:guest 1999751, :admin 249}
+two threads, :ann is :admin in one   : {:admin 1999651, :guest 349}
+             and :guest in the other : {:guest 1999670, :admin 330}

@@ -10,4 +10,4 @@ clojure 1.12.6
 (set! *print-readably* false) => {:tag :ret, :val "{:via [{:type java.lang.IllegalStateException, :message \"Can't change/establish root binding of: *print-readably* with set\", :at [clojure.la 
 "x" => {:tag :ret, :val "\"x\"", :ns "user", :ms 0, :form "\"x\""} 
 (do (future (println :hi)) (Thread/sleep 200) 1) => {:tag :out, :val ":hi\n"} 
-(do (future (println :hi)) (Thread/sleep 200) 1) => {:tag :ret, :val "1", :ns "user", :ms 209, :form "(do (future (println :hi)) (Thread/sleep 200) 1)"} 
+(do (future (println :hi)) (Thread/sleep 200) 1) => {:tag :ret, :val "1", :ns "user", :ms 211, :form "(do (future (println :hi)) (Thread/sleep 200) 1)"} 

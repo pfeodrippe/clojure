@@ -4,4 +4,4 @@ the same, read ahead with seque              : :HANG
 mapcat of seques, some empty                 : 39 results
 the same, read ahead with seque              : 39 results
  stuck: clojure-agent-send-off-pool-0 WAITING [java.base@23/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435) app//clojure.core$seque$drain__6681$fn__6682.invoke(core.clj:5490)]
- stuck: clojure-agent-send-off-pool-3 WAITING [java.base@23/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435) app//clojure.core$seque$drain__6681$fn__6682.invoke(core.clj:5490) app//clojure.core$seque$fill__6669.invoke(core.clj:5477)]
+ stuck: clojure-agent-send-off-pool-2 WAITING [java.base@23/java.util.concurrent.LinkedBlockingQueue.take(LinkedBlockingQueue.java:435) app//clojure.core$seque$drain__6681$fn__6682.invoke(core.clj:5490) app//clojure.core$seque$fill__6669.invoke(core.clj:5477)]

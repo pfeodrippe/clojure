@@ -1,0 +1,15 @@
+1.12.8
+(apply merge {} (map (fn [x] [x (inc x)]) (range 3))) 
+   => {0 1, 1 2, 2 3}  PersistentArrayMap
+(merge {:a 1} (first {:b 2})) 
+   => {:a 1, :b 2}  PersistentArrayMap
+(assoc (merge nil (java.util.HashMap. {"a" 1})) "b" 2) 
+   => {"a" 1, "b" 2}  PersistentArrayMap
+(select-keys (into (sorted-map-by (fn* [p1__163# p2__164#] (compare (.toLowerCase p1__163#) (.toLowerCase p2__164#)))) {"Content-Type" "x"}) ["content-type"]) 
+   => {"Content-Type" "x"}  PersistentArrayMap
+(do (defmulti kind class) (defmethod kind clojure.lang.ILookup [_] :lookup) (defmethod kind java.util.Set [_] :set) (kind #{1})) 
+   => :set  Keyword
+(do (defprotocol Kind (kind2 [x])) (extend-protocol Kind clojure.lang.ILookup (kind2 [_] :lookup) java.util.Collection (kind2 [_] :coll)) (kind2 #{1})) 
+   => :coll  Keyword
+(let [{:keys [path handler], :or {handler (if path :with-path :without)}} {}] handler) 
+   => :without  Keyword

@@ -1,0 +1,2 @@
+1.13.0-master-SNAPSHOT
+round 689 : four threads count one (range 0.0 300.0): [300 224 300 224]

@@ -1,0 +1,22 @@
+;; range near the ends of long, with every way to consume it, against BigInteger arithmetic.  range_model.clj SEED ROUNDS
+(println (clojure-version))
+(def ^java.util.Random rnd (java.util.Random. (parse-long (or (first *command-line-args*) "1")))) (defn ri [n] (.nextInt rnd (int n)))
+(def edge [0 Long/MAX_VALUE Long/MIN_VALUE Integer/MAX_VALUE Integer/MIN_VALUE 4294967296 (quot Long/MAX_VALUE 2) (quot Long/MIN_VALUE 2)])
+(defn near [] (long (let [e (edge (ri (count edge))) d (if (zero? (ri 2)) (ri 70) (- (ri 70)))] (max Long/MIN_VALUE (min Long/MAX_VALUE (+' e d))))))
+(defn stp [] (let [s (long (case (int (ri 5)) (0 1) (- (ri 9) 4) 2 (near) 3 (* (- (ri 7) 3) 1000003) 4 (* (- (ri 9) 4) (quot Long/MAX_VALUE 40))))] (if (zero? s) 1 s)))
+(def bad (atom {})) (def n (atom 0)) (def lim 90)
+(defn chk [k info got want] (swap! n inc) (when (not= got want) (swap! bad update k (fn [[c b]] [(inc (or c 0)) (or b [info :got got :want want])]))))
+(defn t [f] (try (f) (catch Throwable e [(.getSimpleName (class e)) (ex-message e)])))
+(dotimes [_ (parse-long (or (second *command-line-args*) "60000"))]
+  (let [a (near) b (near) s (stp) A (biginteger a) B (biginteger b) S (biginteger s)
+        cnt (let [d (.subtract B A)] (if (or (= 0 (.signum d)) (not= (.signum d) (.signum S))) BigInteger/ZERO (let [[q r] (.divideAndRemainder d S)] (if (= 0 (.signum ^BigInteger r)) q (.add ^BigInteger q BigInteger/ONE)))))
+        k (min lim (long (min 1000 cnt))) want (mapv #(+' a (*' s %)) (range k)) small (< cnt lim) r #(range a b s) info [a b s]]
+    (chk :take info (t #(vec (take lim (r)))) want) (chk :take-xf info (t #(into [] (take lim) (r))) want) (chk :first-next info (t #(loop [x (seq (r)) o []] (if (and x (< (count o) lim)) (recur (next x) (conj o (first x))) o))) want)
+    (chk :type info (t #(every? int? (take lim (r)))) true)
+    (chk :iterator info (t #(let [i (.iterator ^Iterable (r))] (loop [o []] (if (and (< (count o) lim) (.hasNext i)) (recur (conj o (.next i))) o)))) want)
+    (chk :reduce-early info (t #(reduce (fn [o x] (if (= (count o) lim) (reduced o) (conj o x))) [] (r))) want)
+    (chk :empty info (t #(empty? (r))) (zero? k)) (chk :nth info (t #(nth (r) (dec (max 1 k)) :none)) (if (zero? k) :none (peek want)))
+    (let [d (ri 100)] (when (or small (< (+ d lim) 1000)) (let [w (mapv #(+' a (*' s %)) (take-while #(< % cnt) (range d (+ d 20))))] (chk :drop (conj info d) (t #(vec (take 20 (drop d (r))))) w) (chk :nthnext (conj info d) (t #(vec (take 20 (nthnext (r) d)))) w) (chk :chunk-drop (conj info d) (t #(vec (take 20 (drop d (rest (seq (r))))))) (mapv #(+' a (*' s %)) (take-while #(< % cnt) (range (inc d) (+ d 21))))))))
+    (when small (chk :count info (t #(count (r))) (long cnt)) (chk :vec info (t #(vec (r))) want) (chk :reduce info (t #(reduce conj [] (r))) want) (chk :last info (t #(last (r))) (peek want)) (chk :hash info (t #(hash (r))) (hash want)) (chk :eq info (t #(= (r) want)) true) (chk :reverse info (t #(vec (reverse (r)))) (vec (rseq (into [] want)))) (chk :array info (t #(vec (to-array (r)))) want))
+    ))
+(println @n "checks; different:") (doseq [[k v] @bad] (println "  " k (pr-str v)))

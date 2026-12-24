@@ -1,0 +1,20 @@
+;; r/fold inside a delay or lazy seq that is itself used inside r/fold: body run twice, or a hang?  fold_reentry.clj SEED SECONDS
+(println (clojure-version) "java" (System/getProperty "java.version") "processors" (.availableProcessors (Runtime/getRuntime)))
+(require '[clojure.core.reducers :as r])
+(defn pick* [^java.util.Random r v] (nth v (.nextInt r (count v))))
+(defn work [n] (loop [i 0 x 0] (if (< i n) (recur (inc i) (unchecked-add x (unchecked-multiply i 31))) x)))
+(defn pfold [n f xs] (r/fold n + (fn [a x] (+ a (long (f x)))) (vec xs)))
+(let [[seed secs] (map parse-long *command-line-args*) rnd (java.util.Random. (or seed 1)) ri #(.nextInt rnd (int %)) end (+ (System/nanoTime) (* (or secs 20) 1000000000)) rounds (atom 0) twice (atom 0) shapes (atom {})]
+  (while (< (System/nanoTime) end)
+    (swap! rounds inc)
+    (let [k (inc (ri 6)) inner (pick* rnd [8 32 100]) outer (pick* rnd [50 200 1000]) w (pick* rnd [0 100 3000]) runs (vec (repeatedly k #(atom 0))) kind (pick* rnd [:delay :lazy])
+          mk (fn [i] (let [body (fn [] (swap! (runs i) inc) (pfold 1 (fn [x] (work w) x) (range inner)))] (if (= kind :delay) (let [d (delay (body))] #(deref d)) (let [s (lazy-seq [(body)])] #(first s)))))
+          ds (mapv mk (range k)) want (* outer (reduce + (range inner)))
+          f (future (pfold 1 (fn [x] ((ds (mod x k)))) (range outer))) got (deref f 5000 :HANG)]
+      (when (= got :HANG) (println "HANG" kind {:shared k :inner inner :outer outer :work w} "round" @rounds)
+        (doseq [[^Thread t st] (Thread/getAllStackTraces) :when (re-find #"ForkJoin" (.getName t))] (println (.getName t) (str (.getState t))) (doseq [e (take 60 st) :when (re-find #"Delay|LazySeq|fold_reentry|ForkJoinTask.(join|awaitDone)|ForkJoinPool.help|park|WorkQueue.topLevel" (str e))] (println "    " (str e))))
+        (System/exit 1))
+      (when (not= got want) (println "WRONG" got want))
+      (when (some #(> @% 1) runs) (swap! twice inc) (swap! shapes update [kind (mapv deref runs)] (fnil inc 0)))))
+  (println @rounds "rounds; body ran more than once in" @twice (take 5 @shapes)))
+(System/exit 0)

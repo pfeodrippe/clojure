@@ -1,0 +1,10 @@
+;; Results that differ between 1.12.6 and 1.13.0-alpha12 and that the change log does not name as changes.
+(println (clojure-version))
+(defmacro t [form] `(println (pr-str '~form) "\n   =>" (try (let [x# (eval '~form)] (str (pr-str x#) "  " (some-> x# class .getSimpleName))) (catch Throwable e# (str (.getSimpleName (class (or (ex-cause e#) e#))) ": " (ex-message (or (ex-cause e#) e#)))))))
+(t (apply merge {} (map (fn [x] [x (inc x)]) (range 3))))
+(t (merge {:a 1} (first {:b 2})))
+(t (assoc (merge nil (java.util.HashMap. {"a" 1})) "b" 2))
+(t (select-keys (into (sorted-map-by #(compare (.toLowerCase %1) (.toLowerCase %2))) {"Content-Type" "x"}) ["content-type"]))
+(t (do (defmulti kind class) (defmethod kind clojure.lang.ILookup [_] :lookup) (defmethod kind java.util.Set [_] :set) (kind #{1})))
+(t (do (defprotocol Kind (kind2 [x])) (extend-protocol Kind clojure.lang.ILookup (kind2 [_] :lookup) java.util.Collection (kind2 [_] :coll)) (kind2 #{1})))
+(t (let [{:keys [path handler] :or {handler (if path :with-path :without)}} {}] handler))

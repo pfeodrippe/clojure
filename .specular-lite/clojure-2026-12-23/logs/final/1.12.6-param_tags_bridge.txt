@@ -1,0 +1,9 @@
+1.12.6
+  (.length (StringBuilder. abc)) => 3
+  (StringBuilder/.length (StringBuilder. abc)) => 3
+  (^[]StringBuilder/.length (StringBuilder. abc)) => Error - param-tags [] insufficient to resolve method length in class java.lang.StringBuilder
+  (mapv ^[]StringBuilder/.length [(StringBuilder. abc)]) => Error - param-tags [] insufficient to resolve method length in class java.lang.StringBuilder
+  (^[int]StringBuilder/.setLength (StringBuilder. abc) 1) => Error - param-tags [int] insufficient to resolve method setLength in class java.lang.StringBuilder
+  (^[int int]StringBuilder/.substring (StringBuilder. abc) 1 2) => Error - param-tags [int int] insufficient to resolve method substring in class java.lang.StringBuilder
+  (^[int int]String/.substring abc 1 2) => "b"
+  (^[int int]CharSequence/.subSequence (StringBuilder. abc) 1 2) => "b"

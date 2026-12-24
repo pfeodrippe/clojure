@@ -1,0 +1,12 @@
+(require '[clojure.core.server :as s])
+(println (clojure-version))
+(defn names [] (into {} (map (fn [[k v]] [k {:socket (some? (:socket v)) :sessions (count (:sessions v))}])) @#'s/servers))
+(let [srv (s/start-server {:name "x" :port 0 :address "127.0.0.1" :accept 'clojure.core.server/repl})
+      k (java.net.Socket. "127.0.0.1" (.getLocalPort ^java.net.ServerSocket srv))
+      w (java.io.OutputStreamWriter. (.getOutputStream k)) r (java.io.BufferedReader. (java.io.InputStreamReader. (.getInputStream k)))]
+  (.setSoTimeout k 2000)
+  (.write w "(+ 1 1)\n") (.flush w) (println "session answers" (.readLine r) (names))
+  (println "stop-server" (s/stop-server "x")) (Thread/sleep 200) (println "after stop" (names))
+  (.write w "(+ 2 2)\n") (.flush w) (println "session after stop answers" (.readLine r))
+  (.close k) (Thread/sleep 300) (println "after the client left" (names)) (println "stop again" (s/stop-server "x")))
+(shutdown-agents)

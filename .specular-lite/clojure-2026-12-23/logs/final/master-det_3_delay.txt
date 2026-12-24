@@ -1,0 +1,3 @@
+1.13.0-master-SNAPSHOT
+transaction: java.lang.RuntimeException: Transaction failed after reaching retry limit
+later, outside any transaction: clojure.lang.LockingTransaction$RetryEx

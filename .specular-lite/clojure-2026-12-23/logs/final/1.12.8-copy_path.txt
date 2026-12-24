@@ -1,0 +1,8 @@
+1.12.8
+Path -> Path (as documented) => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [sun.nio.fs.UnixPath sun.nio.fs.UnixPath]
+File -> Path => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [java.io.File sun.nio.fs.UnixPath]
+Path -> File => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [sun.nio.fs.UnixPath java.io.File]
+spit and slurp a Path inside a zip => java.lang.IllegalArgumentException: Cannot open <#object[jdk.nio.zipfs.ZipPath 0x49d98dc5 "e.txt"]> as an OutputStream.
+String -> Path inside a zip => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [java.lang.String jdk.nio.zipfs.ZipPath]
+Path inside a zip -> Path => java.lang.IllegalArgumentException: No method in multimethod 'do-copy' for dispatch value: [jdk.nio.zipfs.ZipPath sun.nio.fs.UnixPath]
+the same through input-stream => java.lang.IllegalArgumentException: Cannot open <#object[jdk.nio.zipfs.ZipPath 0x49d98dc5 "e.txt"]> as an InputStream.

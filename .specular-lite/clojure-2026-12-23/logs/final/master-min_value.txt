@@ -1,0 +1,15 @@
+1.13.0-master-SNAPSHOT
+  (minus-prim -1 Long/MIN_VALUE) => 9223372036854775807 Long
+  (minus -1 Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (reduce - [-1 Long/MIN_VALUE]) => java.lang.ArithmeticException: long overflow
+  (minus Long/MIN_VALUE Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (minus 0N Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (minus 1/2 Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (minus 0M Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (minus 0N (bigint Long/MIN_VALUE)) => 9223372036854775808 BigInt
+  (apply -' [0 Long/MIN_VALUE]) => 9223372036854775808 BigInt
+  (quot Long/MIN_VALUE -1) => -9223372036854775808 Long
+  (quot (bigint Long/MIN_VALUE) -1) => 9223372036854775808 BigInt
+  (/ Long/MIN_VALUE -1) => 9223372036854775808 BigInt
+  (- Long/MIN_VALUE) => java.lang.ArithmeticException: long overflow
+  (abs Long/MIN_VALUE) => -9223372036854775808 Long

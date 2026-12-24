@@ -1,0 +1,7 @@
+1.13.0-master-SNAPSHOT
+(let [id :user/id {id id, :or {id 0}} #:user{:id 7}] id) 
+   => does not compile: Multiple :or defaults for same key: id 'id'
+(let [k :name {v k, k :k, :or {k :none}} {}] [v k]) 
+   => [:none :none]
+(let [other :name {v other, k :k, :or {k :none}} {}] [v k]) 
+   => [nil :none]

@@ -1,0 +1,6 @@
+1.12.8 run
+    classes loaded from source
+    (require 'aotlock.config): :ok    ((requiring-resolve 'aotlock.server/start)): No such var: s/handler
+1.12.8 run
+    classes loaded from compiled files
+    (require 'aotlock.config): HANG    ((requiring-resolve 'aotlock.server/start)): HANG

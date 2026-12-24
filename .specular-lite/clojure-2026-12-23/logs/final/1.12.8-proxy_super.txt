@@ -1,0 +1,4 @@
+1.12.8
+40,000 calls from 4 threads ran the proxy's code 27 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added
+40,000 calls from 4 threads ran the proxy's code 21 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added
+40,000 calls from 4 threads ran the proxy's code 27 times.   Afterwards, one thread adds -1 ten times, which the proxy forbids: 10 were added

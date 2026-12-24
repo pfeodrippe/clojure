@@ -1,0 +1,18 @@
+;; 26. clojure.java.io/copy and java.nio.file.Path, new in 1.13.0-alpha12 (CLJ-2333)
+(require '[clojure.java.io :as io])
+(import '[java.nio.file Path Paths Files FileSystems] '[java.io File])
+(println (clojure-version))
+(def dir (.toFile (Files/createTempDirectory "copy" (make-array java.nio.file.attribute.FileAttribute 0))))
+(def in (doto (io/file dir "in.txt") (spit "hello")))
+(defn p ^Path [n] (.toPath (io/file dir n)))
+(defmacro t [label & body] `(println ~label "=>" (try (pr-str (do ~@body)) (catch Throwable e# (str e#)))))
+(t "Path -> Path (as documented)" (io/copy (.toPath in) (p "a")) (slurp (io/file dir "a")))
+(t "File -> Path" (io/copy in (p "b")) (slurp (io/file dir "b")))
+(t "Path -> File" (io/copy (.toPath in) (io/file dir "c")) (slurp (io/file dir "c")))
+(with-open [fs (FileSystems/newFileSystem (p "z.zip") {"create" "true"})]
+  (let [z (.getPath fs "e.txt" (make-array String 0))]
+    (t "spit and slurp a Path inside a zip" (spit z "zipped") (slurp z))
+    (t "String -> Path inside a zip" (io/copy "text" z) (slurp z))
+    (t "Path inside a zip -> Path" (io/copy z (p "d")) (slurp (io/file dir "d")))
+    (t "the same through input-stream" (with-open [s (io/input-stream z)] (io/copy s (io/file dir "e"))) (slurp (io/file dir "e")))))
+(run! io/delete-file (reverse (file-seq dir)))

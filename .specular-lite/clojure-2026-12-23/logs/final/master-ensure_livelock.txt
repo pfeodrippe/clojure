@@ -1,0 +1,10 @@
+1.13.0-master-SNAPSHOT
+reader needs 1000 us between its two refs, writer 1000 us
+   ensure, ensure             : both done after 529 ms, attempts [7 5]
+   the same with alter identity: both done after 2 ms, attempts [1 2]
+reader needs 20000 us between its two refs, writer 10000 us
+   ensure, ensure             : both done after 15680 ms, attempts [134 132]
+   the same with alter identity: both done after 41 ms, attempts [2 1]
+reader needs 60000 us between its two refs, writer 20000 us
+   ensure, ensure             : NOT DONE after 25015 ms, attempts [196 196]
+   the same with alter identity: both done after 127 ms, attempts [2 1]

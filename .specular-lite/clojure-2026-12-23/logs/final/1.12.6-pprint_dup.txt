@@ -1,0 +1,5 @@
+1.12.6
+pprint, map              of 200 runs:   0 with a text twice,   0 with too many characters,   0 with too few
+prn, pmap                of 200 runs:   0 with a text twice,   0 with too many characters,   0 with too few
+pprint, pmap             of 200 runs: 153 with a text twice, 187 with too many characters,   0 with too few
+pprint, pmap in a doall  of 200 runs:   0 with a text twice,   0 with too many characters,   0 with too few

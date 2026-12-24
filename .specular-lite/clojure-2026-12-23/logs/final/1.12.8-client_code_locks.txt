@@ -1,0 +1,8 @@
+clojure 1.12.8
+one transaction, pmap in the commute fn reads the ref : :HANG
+one transaction, validator reads the ref in a future    : :HANG
+two vars kept equal by watches, changed by two threads  : :HANG
+the same with atoms                                     : :ok
+namespace that uses requiring-resolve in pmap, required : :ok
+the same namespace, loaded with requiring-resolve       : :HANG
+and every later requiring-resolve of a new namespace    : :HANG

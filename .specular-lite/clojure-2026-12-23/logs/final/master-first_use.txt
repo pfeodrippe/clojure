@@ -1,0 +1,148 @@
+HANG map.ser rec.ser 0 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  rec.ser RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.core.Point.<clinit>(core.clj:3)
+HANG map.ser rec.ser 200 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  rec.ser RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.core.Point.<clinit>(core.clj:3)
+HANG map.ser rec.ser 2000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  rec.ser RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.core.Point.<clinit>(core.clj:3)
+HANG map.ser rec.ser 20000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  rec.ser RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.core.Point.<clinit>(core.clj:3)
+HANG map.ser var 0 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  var RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      clojure.java.api.Clojure.<clinit>(Clojure.java:97)
+HANG map.ser var 200 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  var RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      clojure.java.api.Clojure.<clinit>(Clojure.java:97)
+HANG map.ser var 2000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  var RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      clojure.java.api.Clojure.<clinit>(Clojure.java:97)
+HANG map.ser var 20000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  var RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      clojure.java.api.Clojure.<clinit>(Clojure.java:97)
+HANG map.ser genclass 0 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  genclass RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.Main.<clinit>(Unknown Source)
+HANG map.ser genclass 200 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  genclass RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.Main.<clinit>(Unknown Source)
+HANG map.ser genclass 2000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  genclass RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.Main.<clinit>(Unknown Source)
+HANG map.ser genclass 20000 null null
+  map.ser RUNNABLE
+      clojure.lang.Numbers$BigDecimalOps.<clinit>(Numbers.java:965)
+      clojure.lang.Numbers.<clinit>(Numbers.java:1094)
+      clojure.lang.Util$3.equiv(Util.java:57)
+  genclass RUNNABLE
+      clojure.lang.Util.hasheq(Util.java:170)
+      clojure.lang.PersistentHashMap.hash(PersistentHashMap.java:122)
+      clojure.lang.PersistentHashMap$TransientHashMap.assoc(PersistentHashMap.java:332)
+      clojure.core__init.<clinit>(Unknown Source)
+      clojure.lang.RT.<clinit>(RT.java:338)
+      app.Main.<clinit>(Unknown Source)
+done rec.ser var 0 ok ok
+done rec.ser var 200 ok ok
+done rec.ser var 2000 ok ok
+done rec.ser var 20000 ok ok

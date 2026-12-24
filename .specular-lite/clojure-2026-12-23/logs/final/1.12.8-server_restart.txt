@@ -1,0 +1,2 @@
+clojure 1.12.8
+restarts 200 | new server missing from the registry, stop-server returned nil: 16 | of those still listening: 16

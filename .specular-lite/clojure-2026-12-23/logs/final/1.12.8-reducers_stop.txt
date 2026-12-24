@@ -1,0 +1,3 @@
+1.12.8
+take-while pos? after r/flatten: [1 2 4 5] after r/mapcat: [1 2] with seqs: [1 2]
+read until the first negative number, infinite source: :HANGS

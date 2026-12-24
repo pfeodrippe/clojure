@@ -1,5 +1,5 @@
 clojure 1.12.6
-delays 20000 | delays that throw RetryEx on every later force, also outside any transaction: 4314
+delays 20000 | delays that throw RetryEx on every later force, also outside any transaction: 2283
 the transaction that forced it ended with: Transaction failed after reaching retry limit
 forced again now, no transaction: clojure.lang.LockingTransaction$RetryEx
 in a new, uncontended transaction: java.lang.RuntimeException: Transaction failed after reaching retry limit

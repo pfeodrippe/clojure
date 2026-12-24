@@ -1,0 +1,2 @@
+1.13.0-master-SNAPSHOT
+(extends? P Long) true   (describe 1): No implementation of method: :describe of protocol: #'user/P found for class: java.lang.Long
